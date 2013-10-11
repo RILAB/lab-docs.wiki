@@ -1,7 +1,7 @@
 ## Contents
 
 Computing:
- - [Using Farm](Using-Farm): How to use the College of Agricultural and Environmental Sciences computing cluster.
+ - [[Using Farm]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
  - [Git Best Practices](Git Best Practices): Resources and Tips on how to use Git.
  - [Code Styleguides](Code Styleguides): Links to Google's Code Styleguides which should be roughly adopted in the lab.
 
