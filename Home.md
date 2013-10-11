@@ -13,7 +13,7 @@ Maize information:
 
 There are two ways to contribute to this lab wiki: 
 
-1. By editing online using Github's wiki editor
+1. By editing online using Github's wiki editor.
 2. Cloning and working with the Markdown files locally.
 
 To clone this lab wiki, use:
