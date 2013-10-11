@@ -1,5 +1,5 @@
 ## Contents
-0;95;c
+
 Computing:
  - [[Using Farm]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
  - [[Git Best Practices]]: Resources and Tips on how to use Git.
