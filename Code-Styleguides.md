@@ -9,8 +9,8 @@ If you're writing code in the lab, you should adopt the following principles:
 Google has styleguides for some languages we use in the lab:
 
  - [C++](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
- - [Python](http://google-styleguide.googlecode.com/svn/trunk/pyguide.html) see also [PEP8](http://www.python.org/dev/peps/pep-0008/).
- - [Shell](http://google-styleguide.googlecode.com/svn/trunk/shell.xml) see also [Writing Robust Shell Scripts](http://www.davidpashley.com/articles/writing-robust-shell-scripts/)
+ - [Python](http://google-styleguide.googlecode.com/svn/trunk/pyguide.html), see also [PEP8](http://www.python.org/dev/peps/pep-0008/).
+ - [Shell](http://google-styleguide.googlecode.com/svn/trunk/shell.xml), see also [Writing Robust Shell Scripts](http://www.davidpashley.com/articles/writing-robust-shell-scripts/)
  - [R](http://google-styleguide.googlecode.com/svn/trunk/Rguide.xml) 
 
 We also use Perl and C in the lab, but these do not have styleguides. 
