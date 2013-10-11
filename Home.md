@@ -22,5 +22,4 @@ To clone this lab wiki, use:
 
 Then, edit each file in your text edit, commit the changes, and push
 them. If you're denied access to push, let Vince know. For more
-information, see [Contributing to the Lab Wiki](Contributing to the
-Lab Wiki).
+information, see [Contributing to the Lab Wiki](/Contributing to the Lab Wiki).
