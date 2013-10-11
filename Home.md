@@ -18,8 +18,9 @@ There are two ways to contribute to this lab wiki:
 
 To clone this lab wiki, use:
 
-    git clone git@github.com:RILAB/lab-docs.wiki.git lab-wiki
+    $ git clone git@github.com:RILAB/lab-docs.wiki.git lab-wiki
 
-
-
-    
+Then, edit each file in your text edit, commit the changes, and push
+them. If you're denied access to push, let Vince know. For more
+information, see [Contributing to the Lab Wiki](Contributing to the
+Lab Wiki).
