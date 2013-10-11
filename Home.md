@@ -1,13 +1,13 @@
 ## Contents
-
+0;95;c
 Computing:
  - [[Using Farm]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
- - [Git Best Practices](Git Best Practices): Resources and Tips on how to use Git.
- - [Code Styleguides](Code Styleguides): Links to Google's Code Styleguides which should be roughly adopted in the lab.
+ - [[Git Best Practices]]: Resources and Tips on how to use Git.
+ - [[Code Styleguides]]: Links to Google's Code Styleguides which should be roughly adopted in the lab.
 
 Maize information:
- - [Maize Genome Resources](Maize Genome Resources): An index of maize genome resources.
- - [Maize Community Links](Maize Community Links): Panzea, and other collaborator resources.
+ - [[Maize Genome Resources]]: An index of maize genome resources.
+ - [[Maize Community Links]]: Panzea, and other collaborator resources.
 
 ## Contributing
 
@@ -22,4 +22,4 @@ To clone this lab wiki, use:
 
 Then, edit each file in your text edit, commit the changes, and push
 them. If you're denied access to push, let Vince know. For more
-information, see [Contributing to the Lab Wiki](/Contributing to the Lab Wiki).
+information, see [[Contributing to the Lab Wiki]].
