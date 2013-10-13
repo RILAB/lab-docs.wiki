@@ -19,3 +19,9 @@ Gramene: http://www.gramene.org
 Ensembl plants: http://plants.ensembl.org/Zea_mays/Info/Index
 
 * can programmatically access data using REST API: http://beta.rest.ensembl.org
+
+## Diversity
+
+Panzea: www.panzea.org
+
+* much of the public diversity data will be pushed to maizegdb in the near future
