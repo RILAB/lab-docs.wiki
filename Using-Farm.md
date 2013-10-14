@@ -8,7 +8,7 @@ pages listed below:
 
 ## Other Resources
 
- - [[Setting Up Your Farm Account]
+ - [[Setting Up Your Farm Account]]
  - [[Using R and Bash on Farm]]
 
 ## Contents
