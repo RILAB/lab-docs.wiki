@@ -1,5 +1,5 @@
 Farm is the College of Agriculture and Environmental Sciences computer
-cluster that runs Linux CentOS version 5.8. It's our primary high
+cluster that runs Ubuntu Linux version 13.04. It's our primary high
 performance computing resource in the Ross-Ibarra lab.
 
 ## Quick Introdution to Computer Clusters
