@@ -4,7 +4,7 @@ performance computing resource in the Ross-Ibarra lab.
 
 This document serves as a reference for the most commonly used SLURM
 commands and workflows. Setup and other topics can be found on the
-pages listed in [Other Resources](#other-resources).
+pages listed below:
 
 ## Other Resources
 
@@ -13,7 +13,7 @@ pages listed in [Other Resources](#other-resources).
 
 ## Contents
 
- - [Quick Introduction to Computer Clusters](#quick-introduction-to-computer-clusters)
+ - Quick Introduction to Computer Clusters
 
 ## Quick Introdution to Computer Clusters
 
