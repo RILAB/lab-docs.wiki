@@ -1,5 +1,3 @@
-## Using R and Bash Interactively on Farm
-
 In scientific computing, we usually need to work
 interactively. Normally we interact with SLURM by submitting batch
 scripts with `sbatch`. To work with the cluster interactively, we need
