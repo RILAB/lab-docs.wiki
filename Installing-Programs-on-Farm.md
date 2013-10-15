@@ -14,27 +14,27 @@ Below is an example of how to build software to be installed in your
 
 1. Download software:
 
-    $ wget http://www.best-software-ever.com/thesis-in-a-box.tar.gz
+        $ wget http://www.best-software-ever.com/thesis-in-a-box.tar.gz
 
 2. Untar it:
 
-    $ tar -xvzf thesis-in-a-box.tar.gz
+        $ tar -xvzf thesis-in-a-box.tar.gz
 
 3. Move to your new directory:
 
-    $ cd thesis-in-a-box
+        $ cd thesis-in-a-box
 
 4. Configure the program:
 
-    $ ./configure --prefix=/home/<username>/bin
+        $ ./configure --prefix=/home/<username>/bin
 
 5. Compile the program:
 
-    $ make
+        $ make
 
 6. Move it to the path you specified:
 
-    $ make install
+        $ make install
 
 Note: this only works for software that is packaged to be installed
 this way. Always make sure to read the README or INSTALL files to
@@ -44,7 +44,7 @@ into `bin/` -- if your program needs to install files to `include/` or
 
 Then, to run the program just type in the path:
 
-    $ /home/<username>/bin/thesis_program
+        $ /home/<username>/bin/thesis_program
 
 Now, that's a lot to type every time you want to run a program. There
 are multiple better ways.
@@ -65,26 +65,26 @@ to the path. To do this, we add it to the `.bash_profile`.
 
 1. Make sure you're in the home directory
 
-    $ cd
+        $ cd
 
 2. Create `.bash_profile`
 
-    $ touch .bash_profile
+        $ touch .bash_profile
 
 3. Open it up in your favorite text editor
 
-    $ nano .bash_profile
+        $ nano .bash_profile
 
 4. Add to your path by typing this in:
 		
-    PATH=$PATH:/home/user/bin/
-    export PATH
+        PATH=$PATH:/home/user/bin/
+        export PATH
 
 5. Save the file. In nano this is control+O (WriteOut)
 
 6. Reload bash by logging out or with this command:
 
-    $ source ~/.bash_profile
+        $ source ~/.bash_profile
 
 This will add all binary files in `/home/user/bin/` including the one
 we want, `thesis_program` to your `$PATH`. To see what is in your
@@ -96,7 +96,7 @@ To add more folders to your path, just append it to the line with a
 colon in the beginning:
 
     PATH=$PATH:/home/user/programs/:/home/user/who-needs-organization/bin/
-     PATH
+    PATH
 
 ## Case study: msstats
 
@@ -106,37 +106,37 @@ installation.
 
 1. Download msstats source code:
 
-   $ wget http://molpopgen.org/software/msstats/msstats-0.3.1.tar.gz
+       $ wget http://molpopgen.org/software/msstats/msstats-0.3.1.tar.gz
 
 2. Untar:
 
-    $ tar -xvzf msstats-0.3.1.tar.gz
+        $ tar -xvzf msstats-0.3.1.tar.gz
 
 3. cd to new directory:
 
-    $ cd msstats-0.3.1
+        $ cd msstats-0.3.1
 
 4. Read the README:
 
-    $ less README
+        $ less README
 
 5. Load the required modules:
 
-    $ module load gcc
-    $ module load libsequence
+        $ module load gcc
+        $ module load libsequence
 
 6. Provide configure with information about libsequence and run
    configure (notice the prefix option; that is all one line):
 
-    $ CPPFLAGS=-I$LIBSEQUENCE/include LDFLAGS=-L$LIBSEQUENCE/lib ./configure --prefix=/home/[user]/programs/
+        $ CPPFLAGS=-I$LIBSEQUENCE/include LDFLAGS=-L$LIBSEQUENCE/lib ./configure --prefix=/home/[user]/programs/
 
 7. Make:
 
-    $ make
+        $ make
 
 8. Make install:
 		
-    $ make install 
+        $ make install 
 
 ## Java programs
 
@@ -152,17 +152,17 @@ follows:
 
 1. cd to the parent directory:
 
-    $ cd programs
+         $ cd programs
 
 2. Download `BEAGLE` with `wget`:
 
-    $ wget http://faculty.washington.edu/browning/beagle/beagle.jar
+        $ wget http://faculty.washington.edu/browning/beagle/beagle.jar
 
 3. Run `BEAGLE` according to the instructions provided here:
    <http://faculty.washington.edu/browning/beagle/beagle_3.3.2_31Oct11.pdf>
    For example:
 
-    $ java -Xmx800m -jar beagle.jar data=data.bgl trait=T2D out=example
+        $ java -Xmx800m -jar beagle.jar data=data.bgl trait=T2D out=example
 
 As you can see, Java programs don't really need to be "installed",
 they just need to exist. If you do need to compile the program, you
@@ -171,7 +171,7 @@ contains a file called `build.xml` it probably uses ant (which is
 similar to make). If this is the case, you can create a .jar file
 simply by typing:
 
-    $ ant compile jar
+        $ ant compile jar
 
 More information about ant is available here:
 <http://ant.apache.org/manual/tutorial-HelloWorldWithAnt.html>
@@ -214,7 +214,7 @@ that link to the clipboard
 
 1. Go to the parent directory of where you want the software installed
 
-    $ cd toolbuilds
+        $ cd toolbuilds
 	
 2. Visit the Github repository and on the very right there is a button
    that says `Download zip`. Right click this link and click `copy
@@ -222,11 +222,11 @@ that link to the clipboard
 
 3. Back in farm, download the zip with wget:
 
-    $ wget https://github.com/[user]/[repository]/archive/[branch].zip
+         $ wget https://github.com/[user]/[repository]/archive/[branch].zip
 
 4. Unzip this folder with unzip:
 
-    $ unzip [repository]
+        $ unzip [repository]
 
 5. Change to the directory you just created (the name of the
 repository) and follow the installation instructions that are
