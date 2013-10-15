@@ -193,7 +193,7 @@ isn't updated frequently so you don't need to worry about updates.
 1. Go to a scratch directory for compiling/building tools. I use
 `~/toolbuilds`.
 
-		$ cd ~/toolbuilds
+	$ cd ~/toolbuilds
 
 2. Visit the Github repository and on the very right there will be a
 text box that says `HTTPS clone URL` and it will contain a link that
@@ -202,7 +202,7 @@ that link to the clipboard
 
 3. Back in farm, `clone` the repository:
 
-		$ git clone https://github.com/[user]/[repository].git
+	$ git clone https://github.com/[user]/[repository].git
 
 4. Change to the directory you just created (the name of the
    repository) and follow the installation instructions that are
