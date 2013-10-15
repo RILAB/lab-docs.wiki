@@ -8,8 +8,10 @@ pages listed below:
 
 ## Other Resources
 
- - [[Setting Up Your Farm Account]]
- - [[Using R and Bash on Farm]]
+ - [[Setting Up Your Farm Account]]: Generating SSH keys.
+ - [[Intalling Programs on Farm]]: Compiling software, using Java programs, and using `module`.
+ - [[Using R and Bash on Farm]]: Working interactively on Farm.
+ - [[Farm Tips and Tricks]]
 
 ## Contents
 
