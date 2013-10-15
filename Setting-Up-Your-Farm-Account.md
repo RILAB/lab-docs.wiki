@@ -21,15 +21,15 @@ Farm.
         e1:1e:3d:01:e1:a3:ed:2b:6b:fe:c1:8e:73:7f:1f:f0 
         The key's randomart image is:
         +--[ RSA 2048]----+
-        |.o... ...                |
-        |  .  .   o           |
-        | .                *          |
-        |  .          o +         |
-        | .          S .          |
-        |  o        . E           |
-        |   +        .                |
-        |oo+..  . .           |
-        |+=oo... o.           |
+        |.o... ...        |
+        |  .  .   o       |
+        | .     *         |
+        |  .  o +         |
+        | .   S .         |
+        |  o   E          |
+        |   +     .       |
+        |oo+..  . .       |
+        |+=oo... o.       |
         +-----------------+
 
 **WARNING:** There are two keys generated: private and public. The
