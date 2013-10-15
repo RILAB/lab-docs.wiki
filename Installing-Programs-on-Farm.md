@@ -29,11 +29,11 @@ Below is an example of how to build software to be installed in your
     $ ./configure --prefix=/home/<username>/bin
 
 5. Compile the program:
-		
+
     $ make
 
 6. Move it to the path you specified:
-	
+
     $ make install
 
 Note: this only works for software that is packaged to be installed
