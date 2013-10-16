@@ -16,13 +16,17 @@ pages listed below:
 ## Quick Introdution to Computer Clusters
 
 Farm has a **head node**, which controls the cluster and **compute
-nodes** which is where the action happens. For the most part, you
+nodes** which is where the action happens. Farm runs on a cluster workload management system called
+[Slurm](http://i.imgur.com/9MG5aig.png). For the most part, you
 interact with Farm using scripts to launch jobs on the compute nodes;
 you don't run processes on the head node and you don't log into the
-compute nodes directly.
+compute nodes directly. The only tasks that acceptable on the head node are:
 
-Farm runs on a cluster workload management system called
-[Slurm](http://i.imgur.com/9MG5aig.png).
+ - Downloading files (with `wget` or `curl`)
+ - Compiling/building files
+ - Installing R packages
+ - Submitting or checking on jobs
+
 
 ## Connecting to Farm
 
