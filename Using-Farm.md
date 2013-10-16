@@ -33,7 +33,7 @@ compute nodes directly. The only tasks that acceptable on the head node are:
 The address is `username@agri.cse.ucdavis.edu`. `username` here will
 be your UCD kerberos ID. You will have to have generated a SSH key
 (see
-[this section in the past documentation](https://github.com/RILAB/farm-guide/blob/master/Beginners_guide_to_farm.md#setting-up-your-account))
+[this section](https://github.com/RILAB/lab-docs/wiki/Setting-Up-Your-Farm-Account))
 and given the **public** key part (do not share the private key!) to
 CSE Help.
 
@@ -261,4 +261,3 @@ git is a good option.
 ## To Add
 
  - Array jobs
-
