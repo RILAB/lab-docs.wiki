@@ -12,6 +12,7 @@ pages listed below:
  - [[Installing Programs on Farm]]: Compiling software, using Java programs, and using `module`.
  - [[Using R and Bash on Farm]]: Working interactively on Farm.
  - [[Farm Tips and Tricks]]: Getting around issues like argument limits.
+ - [[Farm Productivity Tips]]: Tips to make working with Farm more productive.
 
 ## Quick Introdution to Computer Clusters
 
