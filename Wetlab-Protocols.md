@@ -1,4 +1,7 @@
-
 [Genomic Library Prep](https://docs.google.com/document/d/1MtkalObHdl4dumwN9DWtTFfkXz8B-RNdeNgz8wumntY/edit?hl=en_US&authkey=CJXj6LsL&pli=1)
 
 [Picogreen quantitation](https://docs.google.com/document/d/1BCx7Zn1b6sE2SBpxsx0_7wVUDVe5IHvJgFS7CQVeM9c/edit?hl=en_US&authkey=CK_fh9cE&pli=1)
+
+[Sanger Sequencing at Core](https://docs.google.com/document/d/16Jl01bMZvhvSOE3k1GK9sqVczj9Wi7a3uRMlKJQhLXE/edit?hl=en&authkey=CJLKi2E&pli=1)
+
+[Cloning with TOPO kit](https://docs.google.com/document/d/110q5co9R7YU0uCv8CjQkmy-qV1WUG8EXv8qt_PT43Js/edit?authkey=CJKVvNcP&pli=1)
