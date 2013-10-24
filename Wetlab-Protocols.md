@@ -4,4 +4,6 @@
 
 [Sanger Sequencing at Core](https://docs.google.com/document/d/16Jl01bMZvhvSOE3k1GK9sqVczj9Wi7a3uRMlKJQhLXE/edit?hl=en&authkey=CJLKi2E&pli=1)
 
+[Nuclei isolation](https://docs.google.com/document/d/1Tmd4GWRQ7zKyQadyujD9PNYZSqQDXbhXIpl7t9FoCL4/edit?hl=en_US&authkey=COq2jdsD&pli=1)
+
 [Cloning with TOPO kit](https://docs.google.com/document/d/110q5co9R7YU0uCv8CjQkmy-qV1WUG8EXv8qt_PT43Js/edit?authkey=CJKVvNcP&pli=1)
