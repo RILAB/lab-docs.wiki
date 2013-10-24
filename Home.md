@@ -9,6 +9,10 @@ Maize information:
  - [[Maize Genome Resources]]: An index of maize genome resources.
  - [[Maize Community Links]]: Panzea, and other collaborator resources.
 
+Lab protocols:
+ - [[Wetlab Protocols]]: Lists of shared protocols for wetlab work.
+ - [[Germplasm]]: Information on germplasm database and usage
+
 ## Contributing
 
 There are two ways to contribute to this lab wiki: 
