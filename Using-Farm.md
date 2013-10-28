@@ -151,7 +151,9 @@ As mentioned, the jobname is how you distinguish your jobs in
 We submit our batch scripts with `sbatch`. For example, we can submit
 the `steve.sh` job (assuming it's in a `scripts/` directory):
 
-    $ sbatch scripts/steve.sh
+    $ sbatch -p serial scripts/steve.sh
+
+The partition is necessary, and most people will want to submit to -p serial.
 
 It's that easy! After submitting jobs, check with `squeue` that it's
 still running (and didn't immediately fail, do to syntax error or a
