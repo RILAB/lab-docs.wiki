@@ -105,7 +105,7 @@ We wrap our jobs in little batch scripts, which is nice because these
 also help make steps reproducible. We'll see how to write batch
 scripts for Slurm in the next section, but suppose we had one written
 called `steve.sh`. To keep your directory organized, I usually
-keep a `scripts/` directory (or even `slrum-scripts/` if you have lots
+keep a `scripts/` directory (or even `slurm-scripts/` if you have lots
 of other little scripts). 
 
 I like to organize each of my projects in their own directory in a
