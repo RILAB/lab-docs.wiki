@@ -13,6 +13,8 @@ Lab protocols:
  - [[Wetlab Protocols]]: Lists of shared protocols for wetlab work.
  - [[Germplasm]]: Information on germplasm database and usage
 
+[Lab Calendar](https://www.google.com/calendar/embed?src=giien46vrmd3bef8d2e69hsejs%40group.calendar.google.com&ctz=America/Los_Angeles)
+
 ## Contributing
 
 There are two ways to contribute to this lab wiki: 
