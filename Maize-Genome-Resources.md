@@ -4,6 +4,7 @@
  - [maizesequence](http://maizesequence.org): original host for maize
    genome. Will move to gramene eventually.
  - [Genomaize](http://genomaize.org): UCSC browser for maize.
+ - [Ensembl](http://plants.ensembl.org/Zea_mays/Location/Genome) genome browser.
  - [Gramene](http://www.gramene.org): maize and other grass genomics.
 
 ## Diversity
