@@ -22,3 +22,11 @@ programmatically accessed using their
 
  - [AGPv3.20 GTF](ftp://ftp.ensemblgenomes.org/pub/release-20/plants/gtf/zea_mays)
  - [AGPv3.20 GFF3](ftp://ftp.ensemblgenomes.org/pub/release-20/plants/gff3/zea_mays)
+
+## Gene expression resources
+
+[Co-Expression Browser](http://csbio.cs.umn.edu/cob/#main)
+
+[qTeller](http://qteller.com/qteller3/)
+
+[Expression analysis tools](http://www.maizegdb.org/expression/expr_tools/expr_tools.php) at MaizeGDB
