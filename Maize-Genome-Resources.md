@@ -25,8 +25,6 @@ programmatically accessed using their
 
 ## Gene expression resources
 
-[Co-Expression Browser](http://csbio.cs.umn.edu/cob/#main)
-
-[qTeller](http://qteller.com/qteller3/)
-
-[Expression analysis tools](http://www.maizegdb.org/expression/expr_tools/expr_tools.php) at MaizeGDB
+- [Co-Expression Browser](http://csbio.cs.umn.edu/cob/#main)
+- [qTeller](http://qteller.com/qteller3/)
+- [Expression analysis tools](http://www.maizegdb.org/expression/expr_tools/expr_tools.php) at MaizeGDB
