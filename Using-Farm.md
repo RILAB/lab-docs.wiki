@@ -261,6 +261,19 @@ git is a good option.
 
 **Monitor your disk space**, as it can fill up quickly.
 
-## To Add
+## Array jobs
 
- - Array jobs
+Slurm supports job arrays, which make it easy to submit many jobs of a similar type at once. For our cluster, we can submit a max of 1000 jobs in a single array. To get more jobs than that, submit multiple arrays. The basic syntax is:
+
+    $ sbatch --array=<start>-<end>
+
+You can also specify this in the script you are submitting via sbatch:
+
+	#!/bin/bash
+	#SBATCH --array=0-50
+
+Slurm also comes with some built in variables for managing file names. **SLURM_ARRAY_JOB_ID** will be set to the first job ID in the array, and **SLURM_ARRAY_TASK_ID** will be set to the index of the current job array. You can use these in filenames by inserting **%A** or **%a** into your bash script, which will be replaced with **SLURM_ARRAY_JOB_ID** and **SLURM_ARRAY_TASK_ID** respectively. For example, `slurm-%A_%a.out` will be replaced with `slurm-7358_1.out`
+
+More information is available here: http://www.schedmd.com/slurmdocs/job_array.html
+
+##To Add
