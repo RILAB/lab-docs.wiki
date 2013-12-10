@@ -44,5 +44,5 @@ Farm.
         /Users/[username]/.ssh
 
 3. Your public key is in a file called `id_rsa.pub`. Attach this file
-   to the email you send to CSE Help.
+   to the email you send to CSE Help. Make sure to ask to be part of the Ross-Ibarra group and to cc Jeff so they know you have permission for an account.
 
