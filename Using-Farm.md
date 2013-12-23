@@ -55,7 +55,7 @@ Slurm is a lot like SGE: you submit jobs via batch scripts. These
 batch scripts have common headers; we will see one below.
 
 First, we can get a sense of our lovely cluster with `sinfo`, which is
-pronounced *sin-fay* (entomology unknown, but we think French origin):
+pronounced *sin-fay* (Etymology unknown, but we think French origin):
 
     $ sinfo
     PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
