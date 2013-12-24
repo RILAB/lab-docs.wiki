@@ -130,7 +130,7 @@ named `your-cool-project` (you're going to change these parts).
 
  - `-D` sets your project directory.
  - `-o` sets where standard output (of your batch script) goes.
- - `-e` sets were standard error (of your batch script) goes.
+ - `-e` sets where standard error (of your batch script) goes.
  - `-J` sets the job name.
 
 Note that the programs in your batch script can redirect their output
