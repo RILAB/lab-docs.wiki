@@ -15,6 +15,9 @@ Lab protocols:
 
 [Lab Calendar](https://www.google.com/calendar/embed?src=giien46vrmd3bef8d2e69hsejs%40group.calendar.google.com&ctz=America/Los_Angeles)
 
+Lab data:
+ - [[GTF and GFF for maize genome]]
+
 ## Contributing
 
 There are two ways to contribute to this lab wiki: 
