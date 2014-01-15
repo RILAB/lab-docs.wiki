@@ -10,4 +10,6 @@
 
 [Exo-SAP](https://docs.google.com/document/d/1qXtQk1GLpypEuKIcWv5ctQmZKdktzoRV6GoJIrAfeIY/edit?usp=drive_web)
 
-[Gel electrophoresis](https://drive.google.com/#folders/0Bx-_F3AbyVn9YWFmMDM0ZGQtMGNiMi00MzZkLTk3YTItY2ZjODliYjlkMmIz)
+[DNA Isolation](https://drive.google.com/file/d/0Bx-_F3AbyVn9Njg3NmU4YTEtZTMwMS00YzM5LWFiNGQtN2I0ZWFjMDg5MDVi/edit?usp=sharing&authkey=CPqCkosG)
+
+[Gel electrophoresis](https://drive.google.com/file/d/0Bx-_F3AbyVn9ZTdhMTJhZTktNGJjMC00ZGMwLThhZDEtMGZkMzc1NmFkOGY3/edit?usp=sharing&authkey=CPTdhKYC)
