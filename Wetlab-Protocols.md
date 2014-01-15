@@ -7,3 +7,7 @@
 [Nuclei isolation](https://docs.google.com/document/d/1Tmd4GWRQ7zKyQadyujD9PNYZSqQDXbhXIpl7t9FoCL4/edit?hl=en_US&authkey=COq2jdsD&pli=1)
 
 [Cloning with TOPO kit](https://docs.google.com/document/d/110q5co9R7YU0uCv8CjQkmy-qV1WUG8EXv8qt_PT43Js/edit?authkey=CJKVvNcP&pli=1)
+
+[Exo-SAP](https://docs.google.com/document/d/1qXtQk1GLpypEuKIcWv5ctQmZKdktzoRV6GoJIrAfeIY/edit?usp=drive_web)
+
+[Gel electrophoresis](https://drive.google.com/#folders/0Bx-_F3AbyVn9YWFmMDM0ZGQtMGNiMi00MzZkLTk3YTItY2ZjODliYjlkMmIz)
