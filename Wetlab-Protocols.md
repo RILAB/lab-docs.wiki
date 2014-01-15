@@ -8,6 +8,8 @@
 
 [Cloning with TOPO kit](https://docs.google.com/document/d/110q5co9R7YU0uCv8CjQkmy-qV1WUG8EXv8qt_PT43Js/edit?authkey=CJKVvNcP&pli=1)
 
+[DNA Precipitation](https://docs.google.com/document/d/1oSuTYThhWkRvsHciosFXH7yPZ8PHJHxC53mL8CbEjO4/edit?usp=sharing)
+
 [Exo-SAP](https://docs.google.com/document/d/1qXtQk1GLpypEuKIcWv5ctQmZKdktzoRV6GoJIrAfeIY/edit?usp=drive_web)
 
 [DNA Isolation](https://drive.google.com/file/d/0Bx-_F3AbyVn9Njg3NmU4YTEtZTMwMS00YzM5LWFiNGQtN2I0ZWFjMDg5MDVi/edit?usp=sharing&authkey=CPqCkosG)
