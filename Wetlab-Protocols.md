@@ -1,5 +1,7 @@
 [Genomic Library Prep](https://docs.google.com/document/d/1MtkalObHdl4dumwN9DWtTFfkXz8B-RNdeNgz8wumntY/edit?hl=en_US&authkey=CJXj6LsL&pli=1)
 
+[RNAse](https://docs.google.com/document/d/1VBVHdIuJNeG3oHAJC2O78P63g2k2YgQvZTNL6jwjm0A/edit?usp=sharing)
+
 [Picogreen quantitation](https://docs.google.com/document/d/1BCx7Zn1b6sE2SBpxsx0_7wVUDVe5IHvJgFS7CQVeM9c/edit?hl=en_US&authkey=CK_fh9cE&pli=1)
 
 [Sanger Sequencing at Core](https://docs.google.com/document/d/16Jl01bMZvhvSOE3k1GK9sqVczj9Wi7a3uRMlKJQhLXE/edit?hl=en&authkey=CJLKi2E&pli=1)
@@ -13,5 +15,7 @@
 [Exo-SAP](https://docs.google.com/document/d/1qXtQk1GLpypEuKIcWv5ctQmZKdktzoRV6GoJIrAfeIY/edit?usp=drive_web)
 
 [DNA Isolation](https://drive.google.com/file/d/0Bx-_F3AbyVn9Njg3NmU4YTEtZTMwMS00YzM5LWFiNGQtN2I0ZWFjMDg5MDVi/edit?usp=sharing&authkey=CPqCkosG)
+
+[DNA Isolation with PVP](https://docs.google.com/document/d/14DNWHENrGlQYOR1kGhpR4nBLeP1U1bzAiVz5tnndPVg/edit?usp=sharing)
 
 [Gel electrophoresis](https://drive.google.com/file/d/0Bx-_F3AbyVn9ZTdhMTJhZTktNGJjMC00ZGMwLThhZDEtMGZkMzc1NmFkOGY3/edit?usp=sharing&authkey=CPTdhKYC)
