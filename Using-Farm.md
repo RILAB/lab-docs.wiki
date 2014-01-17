@@ -13,6 +13,7 @@ pages listed below:
  - [[Using R and Bash on Farm]]: Working interactively on Farm.
  - [[Farm Tips and Tricks]]: Getting around issues like argument limits.
  - [[Farm Productivity Tips]]: Tips to make working with Farm more productive.
+ - [[Emailing Help]]: How to get help
 
 ## Quick Introdution to Computer Clusters
 
