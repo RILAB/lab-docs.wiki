@@ -1,4 +1,4 @@
-# Emailing Help on Farm
+### Emailing Help on Farm
 
 The syasadmins that run Farm are awesome.  But they run a number of clusters on campus and have lots to do. Please do not bug them for routine questions ("how do I log into a compute node?"), as those should be covered elsewhere on this wiki, on google, or can be answered by someone else in the lab.
 
