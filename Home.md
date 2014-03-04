@@ -18,7 +18,7 @@ Lab protocols:
 Lab data:
  - [GFF (v3) and GTF (v2) for maize genome](http://figshare.com/articles/GTF_GFF_for_maize/895629)
 
-[Presentations]
+[[Presentations]]
 
 ## Contributing
 
