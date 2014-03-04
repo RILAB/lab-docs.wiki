@@ -10,5 +10,5 @@
 
 ### April 2, 2014
 * Arun: Re-estimating the maize domestication bottleneck
-* TBD
+* Anne and Paul: Grass Centromere Evolution
 * TBD
