@@ -9,6 +9,6 @@
 * Sayuri
 
 ### April 2, 2014
-* Arun: Re-estimating the maize domestication bottleneck
+* ~~Arun: Re-estimating the maize domestication bottleneck~~ (have class during lab meetings this quarter)
 * Anne and Paul: Grass Centromere Evolution
 * TBD
