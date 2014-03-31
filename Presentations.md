@@ -1,14 +1,24 @@
 ### March 5, 2014
-* Jeff: TBD
+* Jeff: teosinte RNA-seq
 * Sofiane: Heterosis in a maize diallel
 * Chris/Tyler/Tim: Searching for CENTC drive
 
 ### March 19, 2014
-* Vince
-* Dianne
-* Sayuri
+* Vince: Diversity in maize and teosinte non-coding regions
+* Dianne: History and utility of Peach-Almond hybrids
+* Sayuri: Characterization of CENPC paralogs in maize
 
 ### April 2, 2014
-* ~~Arun: Re-estimating the maize domestication bottleneck~~ (have class during lab meetings this quarter)
 * Anne and Paul: Grass Centromere Evolution
+* TBD
+* TBD
+
+### April 16, 2014
+* Jeff: PGRP proposal
+* TBD
+* TBD
+
+### April 30, 2014
+* TBD
+* TBD
 * TBD
