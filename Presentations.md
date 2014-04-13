@@ -10,8 +10,7 @@
 
 ### April 2, 2014
 * Anne and Paul: Grass Centromere Evolution
-* TBD
-* TBD
+* Michelle: LTR retrotransposon annotation
 
 ### April 16, 2014
 * Jeff: PGRP proposal
