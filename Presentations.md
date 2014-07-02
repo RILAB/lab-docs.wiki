@@ -12,12 +12,12 @@
 * Anne and Paul: Grass Centromere Evolution
 * Michelle: LTR retrotransposon annotation
 
-### April 16, 2014
-* Jeff: PGRP proposal
-* TBD
-* TBD
+### June 18, 2014
+* Jeff: lab updates
 
-### April 30, 2014
-* TBD
-* TBD
-* TBD
+### July 2, 2014
+* Vince: parentage
+
+### July 16, 2014
+* Sayuri
+* Dianne
