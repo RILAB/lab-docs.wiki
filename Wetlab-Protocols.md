@@ -21,3 +21,5 @@
 [Gel electrophoresis](https://drive.google.com/file/d/0Bx-_F3AbyVn9ZTdhMTJhZTktNGJjMC00ZGMwLThhZDEtMGZkMzc1NmFkOGY3/edit?usp=sharing&authkey=CPTdhKYC)
 
 [DNA extraction for PCR](https://docs.google.com/file/d/0B-69SQ35pzHbWVF4SUVKNmFfb3M/edit)
+
+[Lyophilizer](https://docs.google.com/file/d/0B-69SQ35pzHbdHN3YlduM0pVWXM/edit)
