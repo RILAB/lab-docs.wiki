@@ -23,3 +23,5 @@
 [DNA extraction for PCR](https://docs.google.com/file/d/0B-69SQ35pzHbWVF4SUVKNmFfb3M/edit)
 
 [Lyophilizer](https://docs.google.com/file/d/0B-69SQ35pzHbdHN3YlduM0pVWXM/edit)
+
+[Growing Maize](https://docs.google.com/file/d/0B-69SQ35pzHbNjgwQUxEVm90alE/edit)
