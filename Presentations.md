@@ -14,6 +14,7 @@
 
 ### June 18, 2014
 * Jeff: lab updates
+* Paul: Diversity and evolution of centromere repeats
 
 ### July 2, 2014
 * Vince: parentage
