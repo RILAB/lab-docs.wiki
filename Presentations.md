@@ -21,3 +21,15 @@
 ### July 16, 2014
 * Sayuri
 * Dianne
+
+### July 30, 2014
+* Paul
+* Anna
+
+### August 13, 2014
+* Tim
+* Michelle
+
+### August 27
+* Tyler/Chris/Sid/Tim
+* Jeff
