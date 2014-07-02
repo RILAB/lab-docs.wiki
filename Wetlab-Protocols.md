@@ -25,3 +25,5 @@
 [Lyophilizer](https://docs.google.com/file/d/0B-69SQ35pzHbdHN3YlduM0pVWXM/edit)
 
 [Growing Maize](https://docs.google.com/file/d/0B-69SQ35pzHbNjgwQUxEVm90alE/edit)
+
+[Tissue collection for 96 wells DNA extraction](https://docs.google.com/file/d/0B-69SQ35pzHbekxLWjZMa0ppVGs/edit)
