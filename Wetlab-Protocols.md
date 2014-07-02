@@ -19,3 +19,5 @@
 [DNA Isolation with PVP](https://docs.google.com/document/d/14DNWHENrGlQYOR1kGhpR4nBLeP1U1bzAiVz5tnndPVg/edit?usp=sharing)
 
 [Gel electrophoresis](https://drive.google.com/file/d/0Bx-_F3AbyVn9ZTdhMTJhZTktNGJjMC00ZGMwLThhZDEtMGZkMzc1NmFkOGY3/edit?usp=sharing&authkey=CPTdhKYC)
+
+[DNA extraction for PCR](/Users/annelorant/Desktop/Easy and rapid DNA extraction protocol for PCR-1.docx)
