@@ -20,4 +20,4 @@
 
 [Gel electrophoresis](https://drive.google.com/file/d/0Bx-_F3AbyVn9ZTdhMTJhZTktNGJjMC00ZGMwLThhZDEtMGZkMzc1NmFkOGY3/edit?usp=sharing&authkey=CPTdhKYC)
 
-[DNA extraction for PCR](https://docs.google.com/document/d/Easy and rapid DNA extraction protocol for PCR-1.docx)
+[DNA extraction for PCR](https://drive.google.com/file/d/0Bx-_F3AbyVn9ckQ0UTV2NUVQSFFKQVpBWl9rX0FNY19nVm1n/edit?usp=sharing)
