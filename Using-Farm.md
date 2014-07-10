@@ -147,6 +147,23 @@ make sure all these directories exist.
 As mentioned, the jobname is how you distinguish your jobs in
 `squeue`. If we ran this, we'd see "steve" in the JOBS column.
 
+Try running this test script:
+
+    #!/bin/bash -l
+    #SBATCH -D /home/USERNAME
+    #SBATCH -J bob
+    #SBATCH -o /home/USERNAME/out-%j.txt
+    #SBATCH -e /home/USERNAME/error-%j.txt
+    #SBATCH --array=1-9
+
+     bob=( 1 1 1 2 2 2 3 3 3 )
+     sue=( 1 2 3 1 2 3 1 2 3 )
+
+      block=${bob[$SLURM_ARRAY_TASK_ID]}
+      min=${sue[$SLURM_ARRAY_TASK_ID]}
+
+      echo "$block is $min" 
+
 ## Submitting Jobs
 
 We submit our batch scripts with `sbatch`. For example, we can submit
