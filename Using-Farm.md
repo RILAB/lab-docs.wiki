@@ -147,6 +147,8 @@ make sure all these directories exist.
 As mentioned, the jobname is how you distinguish your jobs in
 `squeue`. If we ran this, we'd see "steve" in the JOBS column.
 
+## An example script
+
 Try running this test script:
 
     #!/bin/bash -l
