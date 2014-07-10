@@ -296,6 +296,4 @@ You can also specify this in the script you are submitting via sbatch:
 
 Slurm also comes with some built in variables for managing file names. **SLURM_ARRAY_JOB_ID** will be set to the first job ID in the array, and **SLURM_ARRAY_TASK_ID** will be set to the index of the current job array. You can use these in filenames by inserting **%A** or **%a** into your bash script, which will be replaced with **SLURM_ARRAY_JOB_ID** and **SLURM_ARRAY_TASK_ID** respectively. For example, `slurm-%A_%a.out` will be replaced with `slurm-7358_1.out`
 
-More information is available here: http://www.schedmd.com/slurmdocs/job_array.html
-
-##To Add
+More information is available [here](http://www.schedmd.com/slurmdocs/job_array.html) and an example script is [above](https://github.com/RILAB/lab-docs/wiki/Using-Farm#an-example-script).
