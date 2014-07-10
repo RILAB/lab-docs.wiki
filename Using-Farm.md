@@ -156,13 +156,15 @@ Try running this test script:
     #SBATCH -e /home/USERNAME/error-%j.txt
     #SBATCH --array=1-9
 
-     bob=( 1 1 1 2 2 2 3 3 3 )
-     sue=( 1 2 3 1 2 3 1 2 3 )
+    bob=( 1 1 1 2 2 2 3 3 3 )
+    sue=( 1 2 3 1 2 3 1 2 3 )
 
-      block=${bob[$SLURM_ARRAY_TASK_ID]}
-      min=${sue[$SLURM_ARRAY_TASK_ID]}
+    block=${bob[$SLURM_ARRAY_TASK_ID]}
+    min=${sue[$SLURM_ARRAY_TASK_ID]}
 
-      echo "$block is $min" 
+    echo "$block is $min" 
+
+Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  Try launching this using `sbatch -p bigmem` and `sbatch -p serial` to make sure you have access to both queues. More info on array jobs can be found [below].(https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs)
 
 ## Submitting Jobs
 
