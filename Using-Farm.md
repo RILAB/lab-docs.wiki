@@ -166,7 +166,13 @@ Try running this test script:
 
     echo "$block is $min" 
 
-Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  Try launching this using `sbatch -p bigmem` and `sbatch -p serial` to make sure you have access to both queues. More info on array jobs can be found [below].(https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs)
+Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  Try launching this using `sbatch -p bigmem` and `sbatch -p serial` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
+
+Array jobs can also process a fixed number of files. This set of files can be streamed into `sed` which grabs the appropriate line (given by the array job), and then passes that to the pipeline. It's wise to use `sort` (with `-s` for stable) to ensure your input order does not change. For example:
+
+    find data/aln -name "*.bam" | xargs -n1 -I{} basename {} .bam | sort -s | sed -n "$SLURM_ARRAY_TASK_ID"p | xargs -n1 -I{} samtools sort -@ 10 -m2G data/aln/{}.bam $ODIR/{}.sorted
+
+Do **not** use this if you have spaces in your file name. We could use `-print0`, but that would interfere with other commands.
 
 ## Submitting Jobs
 
