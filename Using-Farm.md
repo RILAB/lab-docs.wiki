@@ -170,7 +170,9 @@ Make sure you switch your user name for USERNAME.  You should see a bunch of fil
 
 Array jobs can also process a fixed number of files. This set of files can be streamed into `sed` which grabs the appropriate line (given by the array job), and then passes that to the pipeline. It's wise to use `sort` (with `-s` for stable) to ensure your input order does not change. For example:
 
-    find data/aln -name "*.bam" | xargs -n1 -I{} basename {} .bam | sort -s | sed -n "$SLURM_ARRAY_TASK_ID"p | xargs -n1 -I{} samtools sort -@ 10 -m2G data/aln/{}.bam $ODIR/{}.sorted
+    find data/aln -name "*.bam" | xargs -n1 -I{} basename {} .bam | \
+       sort -s | sed -n "$SLURM_ARRAY_TASK_ID"p | \
+       xargs -n1 -I{} samtools sort -@ 10 -m2G data/aln/{}.bam $ODIR/{}.sorted
 
 Do **not** use this if you have spaces in your file name. We could use `-print0`, but that would interfere with other commands.
 
