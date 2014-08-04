@@ -24,8 +24,10 @@
 * Dianne
 
 ### July 30, 2014
-* Paul
 * Anna
+
+### August 6, 2014
+* Paul
 
 ### August 13, 2014
 * Tim
