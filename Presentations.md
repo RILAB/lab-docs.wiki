@@ -30,9 +30,8 @@
 * Paul
 
 ### August 13, 2014
-* Tim
+* Jeff
 * Michelle
 
 ### August 27
 * Tyler/Chris/Sid/Tim
-* Jeff
