@@ -3,8 +3,7 @@ cover authentication, installing programs, and give a few examples.
 
 ## Creating an SSH Key and Farm Account
 
-In order to create an account on farm you need to send the CSE Help
-department your SSH public key. This key is a file created on your
+In order to create an account on farm you need to have an SSH public key. This key is a file created on your
 local computer (not Farm) that allows you to authenticate with
 Farm.
 
@@ -44,5 +43,4 @@ Farm.
         /Users/[username]/.ssh
 
 3. Your public key is in a file called `id_rsa.pub`. Attach this file
-   to the email you send to CSE Help. Make sure to ask to be part of the Ross-Ibarra group and to cc Jeff so they know you have permission for an account.
-
+   to the [application form](http://wiki.cse.ucdavis.edu/cgi-bin/index2.pl) for an account. Make sure to ask to be part of the Ross-Ibarra group.
