@@ -8,6 +8,7 @@ Computing:
 Maize information:
  - [[Maize Genome Resources]]: An index of maize genome resources.
  - [[Maize Community Links]]: Panzea, and other collaborator resources.
+ - [[Maize literature]]: Articles, books, etc.
 
 Lab protocols:
  - [[Wetlab Protocols]]: Lists of shared protocols for wetlab work.
