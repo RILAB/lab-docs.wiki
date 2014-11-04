@@ -176,6 +176,20 @@ Array jobs can also process a fixed number of files. This set of files can be st
 
 Do **not** use this if you have spaces in your file name. We could use `-print0`, but that would interfere with other commands.
 
+## Know About The Queue
+
+**We share the cluster**. There is a queue established with multiple users submitting jobs. This means often times SLURM will allocate resources to your jobs only when nodes in your desired partition are open and not occupied by jobs from other users. In order to submit a job (covered in the next section), you must specify which partition your job(s) will run on. Based on your memory and cpu requirements, you can choose to run with the following partition options:
+
+`bigmeml` (low): This means that your job might be killed at any time. Great for soaking up unused cycles with short jobs; a particularly good fit for large array jobs with short run times.
+
+`bigmemm` (medium): This means your jobs might be suspended, but will resume when a high priority job finishes. *NOT* recommended for MPI jobs. Up to 100% of idle resources can be used.
+
+`bigmemh` (high) or (hell yeah, I want this to run): Your job will kill/suspend lower priority jobs. High priority means your jobs will keep the allocated hardware until it's done or there's a system or power failure. Limited to the number of CPUs your group contributed. Please check with Jeff before running anything using more than 8cpu on bigmemh, as we only have 64 slots on this queue.
+
+`serial`: These are the older serial nodes. Here jobs will keep the allocated hardware until it's done or there's a system or power failure. For many jobs not needing high memory, the serial queue is still the way to go. There are many hundreds of cpu there, and we have guaranteed access to 128 of them. 
+
+NOTE: The serial queue is unregulated and may be subject to large array jobs with long run times (from personal experience). 
+
 ## Submitting Jobs
 
 We submit our batch scripts with `sbatch`. For example, we can submit
