@@ -185,11 +185,11 @@ Do **not** use this if you have spaces in your file name. We could use `-print0`
 
 `bigmeml` (low): This means that your job might be killed at any time. Great for soaking up unused cycles with short jobs; a particularly good fit for large array jobs with short run times.
 
-`bigmemm` (medium): This means your jobs might be suspended, but will resume when a high priority job finishes. *NOT* recommended for MPI jobs. Up to 100% of idle resources can be used.
+`bigmemm` (medium): This means your jobs might be suspended, but will resume when a high priority job finishes. Good for long jobs that need lots of cpu, but *NOT* recommended for MPI jobs. Up to 100% of idle resources can be used.
 
 `bigmemh` (high) or (hell yeah, I want this to run): Your job will kill/suspend lower priority jobs. High priority means your jobs will keep the allocated hardware until it's done or there's a system or power failure. Limited to the number of CPUs your group contributed. Please check with Jeff before running anything using more than 8cpu on `bigmemh`, as we only have 64 slots on this queue.
 
-`serial`: These are the older serial nodes. Here jobs will keep the allocated hardware until it's done or there's a system or power failure. For many jobs not needing high memory, the serial queue is still the way to go. There are many hundreds of cpu there, and we have guaranteed access to 128 of them. 
+`serial`: These are the older serial nodes. Here jobs will keep the allocated hardware until it's done or there's a system or power failure. For many jobs not needing high memory, the serial queue is still the way to go. There are many hundreds of cpu there, and we have guaranteed access to 128 of them. Note that each node in this queue only has 16 cpu and 24G of RAM, so plan your scripts accordingly. 
 
 NOTE: The serial queue is unregulated and may be subject to large array jobs with long run times (from personal experience). 
 
