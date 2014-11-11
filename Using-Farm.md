@@ -59,15 +59,19 @@ First, we can get a sense of our lovely cluster with `sinfo`, which is
 pronounced *sin-fay* (Etymology unknown, but we think French origin):
 
     $ sinfo
-    PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
-    low          up   infinite     17    mix c9-[35-41,44-52,55]
-	low          up   infinite      6   idle c8-[22-25],c9-[53-54]
-	med*         up   infinite     17    mix c9-[35-41,44-52,55]
-	med*         up   infinite      6   idle c8-[22-25],c9-[53-54]
-	hi           up   infinite     17    mix c9-[35-41,44-52,55]
-	hi           up   infinite      6   idle c8-[22-25],c9-[53-54]
-	bigmem       up   infinite      1    mix bigmem3
-	bigmem       up   infinite      1   idle bigmem4
+  	PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+	hi           up   infinite      4 drain* c8-[25,39-40],c9-35
+	hi           up   infinite     64    mix c8-[22-24,30-38,45,54-58,60-61,84-87]
+	hi           up   infinite      6   idle c8-[42-44,59],c9-[94,97]
+	serial       up   infinite      2  down* c10-[12,40]
+	serial       up   infinite     15    mix c10-[8-9,11,13-22,41-42]
+	serial       up   infinite     18   idle c10-[10,23-39]
+	bigmeml      up   infinite      1  mixed bigmem2
+	bigmeml      up   infinite      5    mix bigmem[1,3-6]
+	bigmemm      up   infinite      1  mixed bigmem2
+	bigmemm      up   infinite      5    mix bigmem[1,3-6]
+	bigmemh      up   infinite      1  mixed bigmem2
+	bigmemh      up   infinite      5    mix bigmem[1,3-6]
 
 Here we see our bigmems (more on those later), and all of their
 inferior but still useful friends.
@@ -77,13 +81,12 @@ the machine. A better way of looking at what's going on on each
 machine is with `squeue`, which is the job queue.
 
     $ squeue
-    JOBID PARTITION     NAME     USER  ST       TIME  NODES NODELIST(REASON)
-    5054_2  bigmem    stuff  vince251  R 1-22:25:27      1 bigmem3
-    5370    bigmem      eva  vince251  R      56:10      1 bigmem3
-    5066        hi LHS-Samp   dude     R 1-23:25:25      1 c9-35
-    1911       low clump_al somedude   R 7-23:34:41      1 c9-52
-    5350       med sewx_dri otherdude  R    3:33:01      1 c9-55
-    5355       med cyclone_ otherdude  R    2:45:20     14 c9-[36-41,44-51]
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+           1541913   bigmemh some_job someone  R 6-04:27:02      1 bigmem6
+           1613530   bigmemm some_job someone PD       0:00      1 (Resources)
+           1544863   bigmeml     some_job someone R 5-10:59:32      1 bigmem2
+           1472908        hi  some_job someone  R 5-22:16:23      1 c8-22
+           1477386    serial some_job  someone  R 14-03:19:29      1 c10-11
 
 This shows each job ID (very important), partition the job is running
 on, name of person running the job. Also note `TIME` which is how long
@@ -228,26 +231,30 @@ Let's first see these machines using `sinfo`:
 
     $ sinfo
 	PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
-	low          up   infinite     17    mix c9-[35-41,44-52,55]
-	low          up   infinite      6   idle c8-[22-25],c9-[53-54]
-	med*         up   infinite     17    mix c9-[35-41,44-52,55]
-	med*         up   infinite      6   idle c8-[22-25],c9-[53-54]
-	hi           up   infinite     17    mix c9-[35-41,44-52,55]
-	hi           up   infinite      6   idle c8-[22-25],c9-[53-54]
-	bigmem       up   infinite      1    mix bigmem3
-	bigmem       up   infinite      1   idle bigmem4
+	hi           up   infinite      4 drain* c8-[25,39-40],c9-35
+	hi           up   infinite     64    mix c8-[22-24,30-38,45,54-58,60-61,84-87]
+	hi           up   infinite      6   idle c8-[42-44,59],c9-[94,97]
+	serial       up   infinite      2  down* c10-[12,40]
+	serial       up   infinite     15    mix c10-[8-9,11,13-22,41-42]
+	serial       up   infinite     18   idle c10-[10,23-39]
+	bigmeml      up   infinite      1  mixed bigmem2
+	bigmeml      up   infinite      5    mix bigmem[1,3-6]
+	bigmemm      up   infinite      1  mixed bigmem2
+	bigmemm      up   infinite      5    mix bigmem[1,3-6]
+	bigmemh      up   infinite      1  mixed bigmem2
+	bigmemh      up   infinite      5    mix bigmem[1,3-6]
 
 Voilà! We see that we have two bigmems (3 and 4), noting these are in
-a special partition called `bigmem`. To use these, we specify the
+a special partition called `bigmeml`. To use these, we specify the
 partition in either `sbatch` or our batch script itself.
 
 To do so with `sbatch`, do:
 
-    $ sbatch -p bigmem steve.sh
+    $ sbatch -p bigmeml steve.sh
 
 Or, we can do so in the batch script itself by adding a line:
 
-    #SBATCH --partition=bigmem
+    #SBATCH --partition=bigmeml
 
 ## Allocating Resources
 
