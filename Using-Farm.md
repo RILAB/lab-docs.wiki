@@ -300,7 +300,7 @@ mode, which makes R behave as it would on your local machine.
 If you want to render R plots to your local computer through X11, here is a solution:
 
     $ srunx your-partition
-Make sure your `X11` is open before your type the command.
+Make sure your `X11` is open before you typing the command.
 
 ## Warnings
 
