@@ -302,6 +302,8 @@ If you want to render R plots to your local computer through X11, here is a solu
     $ srunx your-partition
 Make sure your `X11` is open before you typing the command.
 
+Using `ssh -Y` with `X11` may seem like good idea, but this does not specify a partition to work interactively in, so you will end up running things on the head node. Bad idea.
+
 ## Warnings
 
 **Do not run anything on the headnode** except cluster management
