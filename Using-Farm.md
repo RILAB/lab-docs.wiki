@@ -286,6 +286,31 @@ You can monitor jobs a few ways:
    what this section means, save the kittens and don't `ssh` to the
    nodes.
 
+## Managing Your Home Directory
+
+An extension of **Monitoring Stuff**, you should also monitor the amount of space you data and files are taking up. 
+
+Good cluster practice involves realizing that many things on the cluster are shared, that includes storage. Currently, there is ~45 Tb of space for the entire lab. That sounds like a lot, but after data and outputs are generated from the many jobs you are bound to run, the cluster will begin to feel a little too clustered. 
+
+Use `du -sh` to check the amount of storage being used in any given directory. Just `cd` to the directory of your choice and enter that command and options. **Check directory size regularly**.
+
+Use `df -h` to check the size of your drive, it's total storage being used, how much you have left on your drive, and where that drive is mounted.
+
+    $ df -h
+    Filesystem                    Size  Used Avail Use% Mounted on
+    /dev/sda1                     854G  638G  173G  79% /
+    none                          4.0K     0  4.0K   0% /sys/fs/cgroup
+    udev                           32G  4.0K   32G   1% /dev
+    tmpfs                         6.3G  1.4M  6.3G   1% /run
+    none                          5.0M     0  5.0M   0% /run/lock
+    none                           32G     0   32G   0% /run/shm
+    none                          100M     0  100M   0% /run/user
+    nas-8-0:/export/1/sbhadral     11T  7.9T  2.3T  78% /home/sbhadral
+
+Looks like it's time for me to start cleaning up my directories...
+
+
+
 ## Using R with Slurm
 
 Often, we need to work with R interactively on a server. To do this,
