@@ -37,4 +37,5 @@
 * Tyler/Chris/Sid/Tim
 
 ### January 15, 2014
-* 
+* Presentation:  
+* Paper:  
