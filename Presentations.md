@@ -33,5 +33,8 @@
 * Jeff
 * Michelle
 
-### August 27
+### August 27, 2014
 * Tyler/Chris/Sid/Tim
+
+### January 15, 2014
+* 
