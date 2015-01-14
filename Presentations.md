@@ -37,5 +37,5 @@
 * Tyler/Chris/Sid/Tim
 
 ### January 15, 2014
-* Presentation:  
-* Paper:  
+* Paper:  Jinliang [paper](http://www.sciencedirect.com/science/article/pii/S0002929714004698#)
+* Presentation: Tim  
