@@ -122,7 +122,7 @@ Let's look at an example batch script header for a job called `steve`
 (which is run with script `steve.sh`) that's in a project directory
 named `your-cool-project` (you're going to change these parts).
 
-	#!/bin/bash
+	#!/bin/bash -l
 	#SBATCH -D /home/vince251/projects/your-cool-project/
 	#SBATCH -o /home/vince251/projects/your-cool-project/slurm-log/steve-stdout-%j.txt
 	#SBATCH -e /home/vince251/projects/your-cool-project/slurm-log/steve-stderr-%j.txt
@@ -352,7 +352,7 @@ Slurm supports job arrays, which make it easy to submit many jobs of a similar t
 
 You can also specify this in the script you are submitting via sbatch:
 
-	#!/bin/bash
+	#!/bin/bash -l
 	#SBATCH --array=0-50
 
 Slurm also comes with some built in variables for managing file names. **SLURM_ARRAY_JOB_ID** will be set to the first job ID in the array, and **SLURM_ARRAY_TASK_ID** will be set to the index of the current job array. You can use these in filenames by inserting **%A** or **%a** into your bash script, which will be replaced with **SLURM_ARRAY_JOB_ID** and **SLURM_ARRAY_TASK_ID** respectively. For example, `slurm-%A_%a.out` will be replaced with `slurm-7358_1.out`
