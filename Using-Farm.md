@@ -309,7 +309,33 @@ Use `df -h` to check the size of your drive, it's total storage being used, how 
 
 Looks like it's time for me to start cleaning up my directories...
 
+## Transferring Big Data onto Farm (`screen` and `rsync` )
 
+When transferring files to/from a server, `scp` is a nice command for small data, as it those are very quick and do not require babysitting (enter `man scp` in the command-line for more details). With larger files, the transfers can become problematic as they take quite some time. No one wants to sit and watch files transfer. Solution: `screen` in conjunction with `rsync`.
+
+`screen` allows you to enter an overlay of your terminal. The screen terminal environment is nearly identical to your previous terminal command-line, but you can now simply "detach" the screen and have it run in the background. No risk of connection drops, you can shutdown your computer and still have your tasks running. To get back to your screen, just "reattach" and continue. (refer to `man screen` for more details). 
+
+Examples:
+
+Enter `screen`:
+
+    $ screen
+
+To detach: press "ctrl + a" then "d". This will return you to your regular command-line.
+
+To reattach:
+
+    $ screen -r 
+
+This will recover your screen immediately if you only have 1 running. If you have multiple screens running, this will return a list of those screens and their respective IDs in this format [pid.tty.host].
+
+With multiple sessions to choose from, reattach with the following.
+
+    $ screen -D -r [4137.pts-65.farm]
+
+(NOTE: check up on your active screen sessions with `screen -list` ) 
+
+To terminate screen, enter the respective screen and enter `exit`.
 
 ## Using R with Slurm
 
