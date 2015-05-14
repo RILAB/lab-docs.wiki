@@ -337,6 +337,8 @@ With multiple sessions to choose from, reattach with the following.
 
 To terminate screen, enter the respective screen and enter `exit`.
 
+(NOTE: From personal experience. When you enter a screen, it is possible to enter a screen within that screen, and a screen within that screen...etc. You can get lost in screen limbo. If you have watched the film Inception(2010) you will understand. Just terminate each subscreen with `exit`. You will know when you're out, when you see [screen is terminating] at the top of your window.)
+
 ## Using R with Slurm
 
 Often, we need to work with R interactively on a server. To do this,
