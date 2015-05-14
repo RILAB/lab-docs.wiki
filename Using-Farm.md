@@ -311,7 +311,7 @@ Looks like it's time for me to start cleaning up my directories...
 
 ## Transferring Big Data onto Farm (`screen` and `rsync` )
 
-When transferring files to/from a server, `scp` is a nice command for small data, as it those are very quick and do not require babysitting (enter `man scp` in the command-line for more details). With larger files, the transfers can become problematic as they take quite some time. No one wants to sit and watch files transfer. Solution: `screen` in conjunction with `rsync`.
+When transferring files to/from a server, `scp` is a nice command for small data, as those are very quick and do not require babysitting (enter `man scp` in the command-line for more details). With larger files, the transfers can become problematic as they take quite some time. No one wants to sit and watch files transfer. Solution: `screen` and `rsync`.
 
 `screen` allows you to enter an overlay of your terminal. The screen terminal environment is nearly identical to your previous terminal command-line, but you can now simply "detach" the screen and have it run in the background. No risk of connection drops, you can shutdown your computer and still have your tasks running. To get back to your screen, just "reattach" and continue. (refer to `man screen` for more details). 
 
@@ -338,6 +338,20 @@ With multiple sessions to choose from, reattach with the following.
 To terminate screen, enter the respective screen and enter `exit`.
 
 (NOTE: From personal experience. When you enter a screen, it is possible to enter a screen within that screen, and a screen within that screen...etc. You can get lost in screen limbo. If you have watched the film Inception(2010) you will understand. Just terminate each subscreen with `exit`. You will know when you're out, when you see [screen is terminating] at the top of your window.)
+
+Now that you know how `screen` works, you can use it in conjunction with `rsync`. 
+
+`rsync` copies/transfers files fast and reliably with lots of options and versatility (refer to `man rsync`). After entering `screen`, rsync the files of your choosing from their location into the target destination on farm.
+
+Example:
+
+    $ screen
+    
+    $ rsync -avz <my files> farm:/home/sbhadral/Projects/Rice_project/fixed_fastqs/
+
+Detach screen and check up on your transfer whenever.
+
+(NOTE: You **cannot** transfer from server to server remotely, you need to be logged into one of the servers. e.g. rilab@169.237.206.32:/home/blah/.. to farm:/home/sbhadral/.. )
 
 ## Using R with Slurm
 
