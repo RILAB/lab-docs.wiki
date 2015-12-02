@@ -40,7 +40,6 @@ this, launch:
 	$ srun -p bigmemh --mem 16384 --pty bash
 
 Then, you can work with bash directly. Remember, close your bash
-session after you are done!
+session (`exit`) after you are done!
 
-   $ exit
 
