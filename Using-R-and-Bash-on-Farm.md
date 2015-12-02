@@ -18,26 +18,29 @@ machine. For example, to use xterm and R to work interactively with
 16GB of memory, you would use:
 
     $ ssh -X farm
-	$ srun -p bigmem --pty --mem 16384 xterm
+	$ srun -p bigmemh --mem 16384 --pty xterm
 
 This will open up an xterm on your local machine, and from there you
 can start R and work with it interactively.
 
 A **very important** bit of advice: remember to save and close your R
-sessions, as a network interuption will lead to a loss of your
+sessions, as a network interruption will lead to a loss of your
 connection and data. Be sure to maintain your work in a script locally
 too. Also, when you're done, **always close your R session and xterm
 window**. If not, SLURM will assume you are still using the session
 and its resources will held from other users.
 
-## Workflow: Using bigmem to Work Interactively with Bash
+## Workflow: Using bigmemh to Work Interactively with Bash
 
 If you need to use `samtools` or other programs to interactively
-inspect data, you'll need to use a similiar approach to above. To do
+inspect data, you'll need to use a similar approach to above. To do
 this, launch:
 
     $ ssh -X farm
-	$ srun -p bigmem --pty --mem 16384 bash
+	$ srun -p bigmemh --mem 16384 --pty bash
 
 Then, you can work with bash directly. Remember, close your bash
 session after you are done!
+
+   $ exit
+
