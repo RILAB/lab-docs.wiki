@@ -266,7 +266,7 @@ more available than it does. This really gums up the works, so don't
 do this. To specify the number of tasks (roughly, number of
 processes), use `sbatch --ntasks=x` where `x` is the number.
 
-Farm plans for around 8GB of memory per CPU/task for all bigmem queues, and 1.5GB of memory per CPU/task for the serial queue. So if your task needs more memory but only one CPU, either use `--ntasks=2` (to use 16 GB on bigmem, 3GB on serial) or `--mem=16000` (memory in MB, so this is requesting 16GB *remember that you can only request up to 24GB on serial*). This makes sure that machines don't get overtaxed.
+Farm plans for around 8GB of memory per CPU/task for all bigmem queues, and 1.5GB of memory per CPU/task for the serial queue. So if your task needs more memory but only one CPU, use `--mem=16000` (memory in MB, so this is requesting 16GB *remember that you can only request up to 24GB on serial*). This makes sure that machines don't get overtaxed.
 
 ## Monitoring Stuff
 
