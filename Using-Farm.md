@@ -159,7 +159,7 @@ Try running this test script:
     #SBATCH -J bob
     #SBATCH -o /home/USERNAME/out-%j.txt
     #SBATCH -e /home/USERNAME/error-%j.txt
-    #SBATCH --array=1-9
+    #SBATCH --array=0-8
 
     bob=( 1 1 1 2 2 2 3 3 3 )
     sue=( 1 2 3 1 2 3 1 2 3 )
