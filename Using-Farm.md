@@ -127,6 +127,7 @@ named `your-cool-project` (you're going to change these parts).
 	#SBATCH -o /home/vince251/projects/your-cool-project/slurm-log/steve-stdout-%j.txt
 	#SBATCH -e /home/vince251/projects/your-cool-project/slurm-log/steve-stderr-%j.txt
 	#SBATCH -J steve
+	#SBATCH -t 2:00:00
 	set -e
 	set -u
 
@@ -136,6 +137,7 @@ named `your-cool-project` (you're going to change these parts).
  - `-o` sets where standard output (of your batch script) goes.
  - `-e` sets where standard error (of your batch script) goes.
  - `-J` sets the job name.
+ - `-t` sets the time limit for the job.
 
 Note that the programs in your batch script can redirect their output
 however they like — something you will like want to do. This is the
@@ -149,6 +151,8 @@ make sure all these directories exist.
 
 As mentioned, the jobname is how you distinguish your jobs in
 `squeue`. If we ran this, we'd see "steve" in the JOBS column.
+
+The time limit for the job should be greater than the estimated time to complete your job. Time-and-a-half or twice as much time as you think it will take are good rules. If your job reaches this time limit it will be killed. It's frustrating to lose a job because you underestimate the time. Alternatively, you can set this with the --time flag (instead of -t, e.g. --time=1-00:00)
 
 ## An example script
 
@@ -200,7 +204,7 @@ the `steve.sh` job (assuming it's in a `scripts/` directory):
 
     $ sbatch -p serial scripts/steve.sh -t 2:00:00
 
-The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
+The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). Alternatively, you can use the --time flag, it works simiary. . It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
 
 It's that easy! After submitting jobs, check with `squeue` that it's
 still running (and didn't immediately fail, do to syntax error or a
