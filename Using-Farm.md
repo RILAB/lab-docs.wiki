@@ -127,7 +127,7 @@ named `your-cool-project` (you're going to change these parts).
 	#SBATCH -o /home/vince251/projects/your-cool-project/slurm-log/steve-stdout-%j.txt
 	#SBATCH -e /home/vince251/projects/your-cool-project/slurm-log/steve-stderr-%j.txt
 	#SBATCH -J steve
-	#SBATCH -t 2:00:00
+	#SBATCH -t 24:00:00
 	set -e
 	set -u
 
@@ -137,7 +137,7 @@ named `your-cool-project` (you're going to change these parts).
  - `-o` sets where standard output (of your batch script) goes.
  - `-e` sets where standard error (of your batch script) goes.
  - `-J` sets the job name.
- - `-t` sets the time limit for the job.
+ - `-t` sets the time limit for the job, 24:00:00 indicates 24 hours.
 
 Note that the programs in your batch script can redirect their output
 however they like — something you will like want to do. This is the
