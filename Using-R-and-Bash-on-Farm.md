@@ -18,7 +18,7 @@ machine. For example, to use xterm and R to work interactively with
 16GB of memory, you would use:
 
     $ ssh -X farm
-	$ srun -p bigmemh --mem 16384 --pty xterm
+	$ srun -p bigmemh -t 2:00:00 --mem 16384 --pty xterm
 
 This will open up an xterm on your local machine, and from there you
 can start R and work with it interactively.
@@ -37,7 +37,7 @@ inspect data, you'll need to use a similar approach to above. To do
 this, launch:
 
     $ ssh -X farm
-	$ srun -p bigmemh --mem 16384 --pty bash
+	$ srun -p bigmemh -t 2:00:00 --mem 16384 --pty bash
 
 Then, you can work with bash directly. Remember, close your bash
 session (`exit`) after you are done!
