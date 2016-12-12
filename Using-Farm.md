@@ -152,7 +152,7 @@ make sure all these directories exist.
 As mentioned, the jobname is how you distinguish your jobs in
 `squeue`. If we ran this, we'd see "steve" in the JOBS column.
 
-The time limit for the job should be greater than the estimated time to complete your job. Time-and-a-half or twice as much time as you think it will take are good rules. If your job reaches this time limit it will be killed. It's frustrating to lose a job because you underestimate the time. Alternatively, you can set this with the --time flag (instead of -t, e.g. --time=1-00:00)
+The time limit for the job should be greater than the estimated time to complete your job. Time-and-a-half or twice as much time as you think it will take are good rules. If your job reaches this time limit it will be killed. It's frustrating to lose a job because you underestimate the time. Alternatively, you can set this with the --time flag (instead of -t, e.g. --time=1-00:00 sets a time limit of one day)
 
 ## An example script
 
@@ -163,6 +163,7 @@ Try running this test script:
     #SBATCH -J bob
     #SBATCH -o /home/USERNAME/out-%j.txt
     #SBATCH -e /home/USERNAME/error-%j.txt
+    #SBATCH -t 24:00:00
     #SBATCH --array=0-8
 
     bob=( 1 1 1 2 2 2 3 3 3 )
@@ -202,7 +203,7 @@ NOTE: The serial queue is unregulated and may be subject to large array jobs wit
 We submit our batch scripts with `sbatch`. For example, we can submit
 the `steve.sh` job (assuming it's in a `scripts/` directory):
 
-    $ sbatch -p serial scripts/steve.sh -t 2:00:00
+    $ sbatch -p serial scripts/steve.sh
 
 The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). Alternatively, you can use the --time flag, it works simiary. . It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
 
@@ -254,7 +255,7 @@ partition in either `sbatch` or our batch script itself.
 
 To do so with `sbatch`, do:
 
-    $ sbatch -p bigmeml steve.sh -t 2:00:00
+    $ sbatch -p bigmeml steve.sh 
 
 Or, we can do so in the batch script itself by adding a line:
 
@@ -364,7 +365,7 @@ we use `srun` with the following options:
 
 This will drop you into an interactive R session on the partition
 specified by `-p`. `--pty` launches srun in terminal in pseudoterminal
-mode, which makes R behave as it would on your local machine.
+mode, which makes R behave as it would on your local machine. With srun you still have to set a time limit.
 
 If you want to render R plots to your local computer through X11, here is a solution:
 
