@@ -198,9 +198,9 @@ NOTE: The serial queue is unregulated and may be subject to large array jobs wit
 We submit our batch scripts with `sbatch`. For example, we can submit
 the `steve.sh` job (assuming it's in a `scripts/` directory):
 
-    $ sbatch -p serial scripts/steve.sh
+    $ sbatch -p serial scripts/steve.sh -t 2:00:00
 
-The partition is necessary, and most people will want to submit to -p serial.
+The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
 
 It's that easy! After submitting jobs, check with `squeue` that it's
 still running (and didn't immediately fail, do to syntax error or a
@@ -250,7 +250,7 @@ partition in either `sbatch` or our batch script itself.
 
 To do so with `sbatch`, do:
 
-    $ sbatch -p bigmeml steve.sh
+    $ sbatch -p bigmeml steve.sh -t 2:00:00
 
 Or, we can do so in the batch script itself by adding a line:
 
@@ -356,7 +356,7 @@ Detach screen and check up on your transfer whenever.
 Often, we need to work with R interactively on a server. To do this,
 we use `srun` with the following options:
 
-    $ srun -p your-partition --pty R
+    $ srun -p your-partition -t 2:00:00 --pty R
 
 This will drop you into an interactive R session on the partition
 specified by `-p`. `--pty` launches srun in terminal in pseudoterminal
