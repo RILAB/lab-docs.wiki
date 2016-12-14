@@ -188,7 +188,7 @@ Do **not** use this if you have spaces in your file name. We could use `-print0`
 
 **We share the cluster**. There is a queue established with multiple users submitting jobs. This means often times SLURM will allocate resources to your jobs only when nodes in your desired partition are open and not occupied by jobs from other users. In order to submit a job (covered in the next section), you must specify which partition your job(s) will run on. Based on your memory and cpu requirements, you can choose to run with the following partition options:
 
-`bigmeml` (low): This means that your job might be killed at any time. Great for soaking up unused cycles with short jobs; a particularly good fit for large array jobs with short run times.
+`bigmeml` (low): This means that your job might be killed at any time (but then restarted). Great for soaking up unused cycles with short jobs; a particularly good fit for large array jobs with short run times.
 
 `bigmemm` (medium): This means your jobs might be suspended, but will resume when a high priority job finishes. Good for long jobs that need lots of cpu, but *NOT* recommended for MPI jobs. Up to 100% of idle resources can be used.
 
@@ -198,6 +198,16 @@ Do **not** use this if you have spaces in your file name. We could use `-print0`
 
 NOTE: The serial queue is unregulated and may be subject to large array jobs with long run times (from personal experience). 
 
+To use these, we specify the partition in either `sbatch` or our batch script itself.
+
+To do so with `sbatch`, do:
+
+    $ sbatch -p bigmeml steve.sh 
+
+Or, we can do so in the batch script itself by adding a line:
+
+    #SBATCH --partition=bigmeml
+
 ## Submitting Jobs
 
 We submit our batch scripts with `sbatch`. For example, we can submit
@@ -205,7 +215,7 @@ the `steve.sh` job (assuming it's in a `scripts/` directory):
 
     $ sbatch -p serial scripts/steve.sh
 
-The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). Alternatively, you can use the --time flag, it works simiary. . It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
+The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). Alternatively, you can use the --time flag, it works similarly. It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
 
 It's that easy! After submitting jobs, check with `squeue` that it's
 still running (and didn't immediately fail, do to syntax error or a
@@ -225,42 +235,6 @@ Hey cool, that's the name of the last Slurm job (but double check
 against the job ID that `sbatch` gives you when you run it. Then look
 at this in less or something.
 
-
-## Specifying a Partition like bigmem
-
-You may want to use the big memory machines that the Ross-Ibarra lab
-has access to, which is an option because our fearless leader
-contributed a machine to the bigmem pool.
-
-Let's first see these machines using `sinfo`:
-
-    $ sinfo
-	PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
-	hi           up   infinite      4 drain* c8-[25,39-40],c9-35
-	hi           up   infinite     64    mix c8-[22-24,30-38,45,54-58,60-61,84-87]
-	hi           up   infinite      6   idle c8-[42-44,59],c9-[94,97]
-	serial       up   infinite      2  down* c10-[12,40]
-	serial       up   infinite     15    mix c10-[8-9,11,13-22,41-42]
-	serial       up   infinite     18   idle c10-[10,23-39]
-	bigmeml      up   infinite      1  mixed bigmem2
-	bigmeml      up   infinite      5    mix bigmem[1,3-6]
-	bigmemm      up   infinite      1  mixed bigmem2
-	bigmemm      up   infinite      5    mix bigmem[1,3-6]
-	bigmemh      up   infinite      1  mixed bigmem2
-	bigmemh      up   infinite      5    mix bigmem[1,3-6]
-
-Voilà! We see that we have two bigmems (3 and 4), noting these are in
-a special partition called `bigmeml`. To use these, we specify the
-partition in either `sbatch` or our batch script itself.
-
-To do so with `sbatch`, do:
-
-    $ sbatch -p bigmeml steve.sh 
-
-Or, we can do so in the batch script itself by adding a line:
-
-    #SBATCH --partition=bigmeml
-
 ## Allocating Resources
 
 If you're using a process that requires more than one
@@ -271,7 +245,31 @@ more available than it does. This really gums up the works, so don't
 do this. To specify the number of tasks (roughly, number of
 processes), use `sbatch --ntasks=x` where `x` is the number.
 
-Farm plans for around 8GB of memory per CPU/task for all bigmem queues, and 1.5GB of memory per CPU/task for the serial queue. So if your task needs more memory but only one CPU, use `--mem=16000` (memory in MB, so this is requesting 16GB *remember that you can only request up to 24GB on serial*). This makes sure that machines don't get overtaxed.
+Farm assigns each CPU/task 8GB of memory by default for all bigmem queues, and 1.5GB of memory per CPU/task for the serial queue. In order to suspend jobs on the bigmemm and bigmeml queues, farm has changed how memory can be requested. Now, even if you need only 1 CPU and 128Gb of memory, 16 CPU will be counted against the lab's allotment. Warn others if you will be monopolizing lab resources accordingly!
+
+## Array jobs
+
+Slurm supports job arrays, which make it easy to submit many jobs of a similar type at once. The basic syntax is:
+
+    $ sbatch --array=<start>-<end>
+
+You can also specify this in the script you are submitting via sbatch:
+
+	#!/bin/bash -l
+	#SBATCH --array=0-50
+
+This will submit all 51 jobs simultaneously, and they will run as resources become available. You might not want this if you're submitting on `bigmemh`, for example. Luckily, you can limit how many jobs of an array are running simultaneously. Do this with:
+
+    --array=0-50%10
+
+This allows 10 jobs to run at the same time.
+
+Slurm also comes with some built in variables for managing file names. **SLURM_ARRAY_JOB_ID** will be set to the first job ID in the array, and **SLURM_ARRAY_TASK_ID** will be set to the index of the current job array. You can use these in filenames by inserting **%A** or **%a** into your bash script, which will be replaced with **SLURM_ARRAY_JOB_ID** and **SLURM_ARRAY_TASK_ID** respectively. For example, `slurm-%A_%a.out` will be replaced with `slurm-7358_1.out`. You can also use these to index arrays in your script, or to keep track of output file names. For example, if I used an array for all 10 maize chromosomes, `--array=1-10`, I could write to file within my script with:
+
+    outfile.chr${SLURM_ARRAY_TASK_ID}.txt
+
+
+More information is available [here](http://www.schedmd.com/slurmdocs/job_array.html) and an example script is [above](https://github.com/RILAB/lab-docs/wiki/Using-Farm#an-example-script).
 
 ## Monitoring Stuff
 
@@ -389,17 +387,3 @@ git is a good option.
 
 **Monitor your disk space**, as it can fill up quickly.
 
-## Array jobs
-
-Slurm supports job arrays, which make it easy to submit many jobs of a similar type at once. For our cluster, we can submit a max of 1000 jobs in a single array. To get more jobs than that, submit multiple arrays. The basic syntax is:
-
-    $ sbatch --array=<start>-<end>
-
-You can also specify this in the script you are submitting via sbatch:
-
-	#!/bin/bash -l
-	#SBATCH --array=0-50
-
-Slurm also comes with some built in variables for managing file names. **SLURM_ARRAY_JOB_ID** will be set to the first job ID in the array, and **SLURM_ARRAY_TASK_ID** will be set to the index of the current job array. You can use these in filenames by inserting **%A** or **%a** into your bash script, which will be replaced with **SLURM_ARRAY_JOB_ID** and **SLURM_ARRAY_TASK_ID** respectively. For example, `slurm-%A_%a.out` will be replaced with `slurm-7358_1.out`
-
-More information is available [here](http://www.schedmd.com/slurmdocs/job_array.html) and an example script is [above](https://github.com/RILAB/lab-docs/wiki/Using-Farm#an-example-script).
