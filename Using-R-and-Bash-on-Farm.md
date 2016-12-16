@@ -3,7 +3,7 @@ interactively. Normally we interact with SLURM by submitting batch
 scripts with `sbatch`. To work with the cluster interactively, we need
 to use `srun`.
 
-## Workflow: Using a bigmem Machine for an Interactive R Session Using X11
+## Workflow: Using a bigmem Machine for an Interactive R Session
 
 First, calculate how much memory you need in
 megabytes. 1 gigabyte is 1024 megabytes. You can also use Google,
