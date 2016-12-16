@@ -16,7 +16,7 @@ a shell, from which you can launch `R`. Or you can launch `R` directly.
 	$ srun -p bigmemh -t 2:00:00 --mem 16384 --pty R
 
 This will open up an `R` session directly on your local machine, and from there you
-can start R and work with it interactively.
+can work with it interactively.
 
 A **very important** bit of advice: remember to save and close your R
 sessions, as a network interruption will lead to a loss of your
