@@ -21,7 +21,7 @@
 
 ### Using rsync from your own computer
 - Another way to transfer files is to run rsync from your local machine. To do this with port 2022, type:
- `rsync -avz -e 'ssh -p 2022' [path file comes from] [path file goes to]'
+    `rsync -avz -e 'ssh -p 2022' [path file comes from] [path file goes to]'
 
 ### Instructions to download and upload data from iplant
 - Now many people store the raw data on the iplant. If you want to download the data from iplant, be careful sometimes the connection would break before you finish uploading or downloading the files, and you can use below to avoid the problem (at least working for me):
