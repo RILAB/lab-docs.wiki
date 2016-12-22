@@ -4,7 +4,7 @@
 - Farm cluster has a dedicated port (-p 2022) to transfer the big data such as `rsync`, `wget`, iplant transfer et al. This way you can avoid messing up the farm head node, which would slow down everyone using the farm cluster.
 
 - If you follow Jeff's lab farm documents to set up your farm log in. You need to type following to log into port 2022:
-    
+
     $ ssh -p 2022 farm
 
 ### Use screen command after log into port 2022
