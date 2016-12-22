@@ -5,7 +5,7 @@
 
 - If you follow Jeff's lab farm documents to set up your farm log in. You need to type following to log into port 2022:
 
-    `$ ssh -p 2022 farm`
+     `$ ssh -p 2022 farm`
 
 ### Use screen command after log into port 2022
 - After you log into the farm cluster, you can type `screen` command in your terminal, afterwards press `Return` to start. Now you can type you favorite `wget`/`rsync` command to download/transfer the data. When you `wget`/`rsync` command starts, type `control+A+Z` it would put your screen working in the background. If you want to resume your screen, type `screen -list` it would list all your screen working in the background and you will see the list of screen as below.
