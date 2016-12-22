@@ -26,4 +26,4 @@
 
      sh bash_script_upload_download_iplant.sh | tee -a record_download_upload_progress.txt
 
-## Farm is a great cluster as long as you treat it nicely, and in return farm would do great things for your research, enjoy the farm cluster!
+### Farm is a great cluster as long as you treat it nicely, and in return farm would do great things for your research, enjoy the farm cluster!
