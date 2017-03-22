@@ -23,7 +23,7 @@
 ## Diversity
 
  - [Panzea](http://www.panzea.org) maize HapMap and diversity panels.
- - [maizeGBD Data Center](http://www.maizegdb.org/diversity) data center.
+ - [maizeGDB Data Center](http://www.maizegdb.org/diversity) data center.
  - [ZeaBigData](http://zeabigdata.org/): a community curated data sharing platform.
 
 
