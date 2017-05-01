@@ -14,7 +14,7 @@ different from `[name_of_file]` and should not be substituted!
 
 ## If you run many jobs on farm with intensive I/O access, such as MCMC and simulations.
 We would suggest you to output your files to the locally to where the machine running
-your job, you can output to folder */scratch/<username>/<jobid>*. Below is why it helps.
+your job, you can output to folder [/scratch/<username>/<jobid>]. Below is why it helps.
 
 Each node should have a /scratch that you can access and write to. Have
 your code write locally to /scratch. Then when your script is done, have it
@@ -33,4 +33,4 @@ more ram. Unfortunately that depends on how your application is written.  If
 your application asks for the data to be synced to disk it can't be cached.
 
 In any case the first step is to try /scratch, don't forget to have your job
-clean up after itself.  We suggest */scratch/<username>/<jobid>*.
+clean up after itself.  We suggest [/scratch/<username>/<jobid>].
