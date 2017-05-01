@@ -19,7 +19,7 @@ your job, you can output to folder `/scratch/<username>/<jobid>`. Below is why i
 Each node should have a `/scratch` that you can access and write to. Have
 your code write locally to /scratch. Then when your script is done, have it
 move the final file to your home directory (or wherever), so that you are
-using the network only once.  Make sure you do indeed move/delete the file,
+using the network only once.  Make sure you do indeed `move/delete` the file,
 so you don't fill up `/scratch` (which has <1Tb and is for everyone's use).
 
 This can help quite a bit.  But it's a 1TB disk made of spinning rust.  So the
