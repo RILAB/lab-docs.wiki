@@ -41,7 +41,7 @@ unnecessary use of storage space by having duplicated copies of the same dataset
  we have a shared directory: `/group/jrigrp/Share/` where we create directories
 and put the files we want to share (e.g. `/group/jrigrp/Share/MaizeHapMapV3.2.1/`)
 
-It can useful to include some information about the files such as:
+It can be useful to include some information about the files such as:
 * description and/or links to description
 * source (where were the files downloaded from e.g. iplant path, web url) 
 * publication associated with the data
