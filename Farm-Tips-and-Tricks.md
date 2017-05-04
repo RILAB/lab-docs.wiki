@@ -38,9 +38,10 @@ clean up after itself.  We suggest `/scratch/<username>/<jobid>`.
 ## Shared datasets in farm
 Some datasets will be used by more than one member of the lab. In order to prevent 
 unnecessary use of storage space by having duplicated copies of the same datasets,
- we have a shared directory: `/group/jrigrp/Share/`
+ we have a shared directory: `/group/jrigrp/Share/` where we create directories
+and put the files we want to share (e.g. `/group/jrigrp/Share/MaizeHapMapV3.2.1/`)
 
-It can useful to include some information about the files downloaded such us:
-* description and/or links to detail description
-* source (iplant path, web url) 
+It can useful to include some information about the files such us:
+* description and/or links to description
+* source (where were the files downloaded from e.g. iplant path, web url) 
 * publication associated with the data
