@@ -34,3 +34,13 @@ your application asks for the data to be synced to disk it can't be cached.
 
 In any case the first step is to try /scratch, don't forget to have your job
 clean up after itself.  We suggest `/scratch/<username>/<jobid>`.
+
+## Shared datasets in farm
+Some datasets will be used by more than one member of the lab. In order to prevent 
+unnecessary use of storage space by having duplicated copies of the same datasets,
+ we have a shared directory: `/group/jrigrp/Share/`
+
+It can useful to include some information about the files downloaded such us:
+* description and/or links to detail description
+* source (iplant path, web url) 
+* publication associated with the data
