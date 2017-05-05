@@ -8,13 +8,13 @@ pages listed below:
 
 ## Getting Started
 
- - [[Setting Up Your Farm Account]]: Generating SSH keys.
+ - [[Farm Account Set Up]]: Generating SSH keys.
  - [[Basics of SSH and SCP]]: Logging in, moving files
- - [[Installing Programs on Farm]]: Compiling software, using Java programs, and using `module`.
- - [[Using R and Bash on Farm]]: Working interactively on Farm.
+ - [[Farm Software Installation]]: Compiling software, using Java programs, and using `module`.
+ - [[Farm Interactive Use]]: Working interactively on Farm.
  - [[Farm Tips and Tricks]]: Getting around issues like argument limits.
  - [[Farm Productivity Tips]]: Tips to make working with Farm more productive.
- - [[Emailing Help]]: How to get help
+ - [[Farm Emailing Help]]: How to get help
 
 ## Quick Introdution to Computer Clusters
 
