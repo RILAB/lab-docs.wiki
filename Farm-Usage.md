@@ -9,7 +9,7 @@ pages listed below:
 ## Getting Started
 
  - [[Farm Account Set Up]]: Generating SSH keys.
- - [[Basics of SSH and SCP]]: Logging in, moving files
+ - [[Basics of SSH and SCP]]: Logging in, moving files (see also [[Farm Data Transfer]])
  - [[Farm Software Installation]]: Compiling software, using Java programs, and using `module`.
  - [[Farm Interactive Use]]: Working interactively on Farm.
  - [[Farm Tips and Tricks]]: Getting around issues like argument limits.
