@@ -34,7 +34,7 @@ Farm.
 **WARNING:** There are two keys generated: private and public. The
   public key is sent to the Farm (or any other servers you have access
   to) and the private key stays where it is. **Never share or transfer
-  your private key -- key it safe and private**, Any computer with
+  your private key -- keep it safe and private** Any computer with
   your private key can log in to your account. Treat your private key
   like a password.
 
