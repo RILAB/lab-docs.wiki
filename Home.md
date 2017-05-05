@@ -1,7 +1,7 @@
 ## Contents
 
 Computing:
- - [[Using Farm]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
+ - [[Farm Usage]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
  - [[Git Best Practices]]: Resources and Tips on how to use Git.
  - [[Code Styleguides]]: Links to Google's Code Styleguides which should be roughly adopted in the lab.
  - Local lab server: ssh to 169.237.206.3, login id = rilab, ask for password.
@@ -31,6 +31,6 @@ To clone this lab wiki, use:
 
     $ git clone git@github.com:RILAB/lab-docs.wiki.git lab-wiki
 
-Then, edit each file in your text edit, commit the changes, and push
+Then, edit each file in your text editor, commit the changes, and push
 them. If you're denied access to push, let Vince know. For more
 information, see [[Contributing to the Lab Wiki]].
