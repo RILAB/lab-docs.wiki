@@ -1,6 +1,6 @@
 Github's wikis use
 [Github Flavored Markdown](https://help.github.com/articles/github-flavored-markdown). You
-can also few the source of wiki pages to get a sense of the format on
+can also view the source of wiki pages to get a sense of the format on
 Github.
 
 ## Internal Page Links
