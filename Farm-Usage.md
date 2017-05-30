@@ -20,7 +20,7 @@ pages listed below:
 
 Farm has a **head node**, which controls the cluster and **compute
 nodes** which is where the action happens. Farm runs on a cluster workload management system called
-[Slurm](http://i.imgur.com/9MG5aig.png). For the most part, you
+[Slurm](https://slurm.schedmd.com). For the most part, you
 interact with Farm using scripts to launch jobs on the compute nodes;
 you don't run processes on the head node and you don't log into the
 compute nodes directly. The only tasks that acceptable on the head node are:
@@ -56,8 +56,7 @@ farm with just `ssh farm` in the future.
 Slurm is a lot like SGE: you submit jobs via batch scripts. These
 batch scripts have common headers; we will see one below.
 
-First, we can get a sense of our lovely cluster with `sinfo`, which is
-pronounced *sin-fay* (Etymology unknown, but we think French origin):
+First, we can get a sense of our lovely cluster with `sinfo`:
 
     $ sinfo
   	PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
@@ -387,4 +386,3 @@ embarrassing.
 git is a good option.
 
 **Monitor your disk space**, as it can fill up quickly.
-
