@@ -33,7 +33,7 @@ more ram. Unfortunately that depends on how your application is written.  If
 your application asks for the data to be synced to disk it can't be cached.
 
 In any case the first step is to try /scratch, don't forget to have your job
-clean up after itself.  We suggest `/scratch/<username>/<jobid>`.
+clean up after itself.  We suggest `/scratch/<username>/<jobid>`. You can use the `-p` option with `mkdir` to make yourself a directory on /scratch/ and your script won't break if that directory already exists.
 
 You can check on the files you're making in scratch by ssh-ing into the node it's running on. **Do not run jobs while ssh-ed into a node.** The safest way to check on files is log into farm and use a command like this (change bigmem9 to the node your job is running on and myfile.txt to the file you're making): `$ ssh bigmem9 'cd /scratch; ls; wc -l myfile.txt'`
 
