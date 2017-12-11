@@ -202,11 +202,13 @@ To use these, we specify the partition in either `sbatch` or our batch script it
 
 To do so with `sbatch`, do:
 
-    $ sbatch -p bigmeml steve.sh 
+    $ sbatch -p bigmemh steve.sh 
 
 Or, we can do so in the batch script itself by adding a line:
 
-    #SBATCH --partition=bigmeml
+    #SBATCH --partition=bigmemh
+
+You can also submit jobs to a specific node in bigmem (say bigmem9) by including `-p bigmemh --nodelist=bigmem9` in your sbatch command line.
 
 ## Submitting Jobs
 
