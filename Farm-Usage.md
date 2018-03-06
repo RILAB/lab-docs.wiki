@@ -174,7 +174,7 @@ Try running this test script:
 
     echo "$block is $min" 
 
-Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  Try launching this using `sbatch -p bigmem` and `sbatch -p serial` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
+Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  Try launching this using `sbatch -p bigmem` and `sbatch -p med` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
 
 Array jobs can also process a fixed number of files. This set of files can be streamed into `sed` which grabs the appropriate line (given by the array job), and then passes that to the pipeline. It's wise to use `sort` (with `-s` for stable) to ensure your input order does not change. For example:
 
@@ -192,11 +192,9 @@ Do **not** use this if you have spaces in your file name. We could use `-print0`
 
 `bigmemm` (medium): This means your jobs might be suspended, but will resume when a high priority job finishes. Good for long jobs that need lots of cpu, but *NOT* recommended for MPI jobs. Up to 100% of idle resources can be used.
 
-`bigmemh` (high) or (hell yeah, I want this to run): Your job will kill/suspend lower priority jobs. High priority means your jobs will keep the allocated hardware until it's done or there's a system or power failure. Limited to the number of CPUs your group contributed. Please check with Jeff before running anything using more than 8cpu on `bigmemh`, as we only have 64 slots on this queue.
+`bigmemh` (high) or (hell yeah, I want this to run): Your job will kill/suspend lower priority jobs. High priority means your jobs will keep the allocated hardware until it's done or there's a system or power failure. Limited to the number of CPUs your group contributed. Please check with Jeff or ask others before running anything using more than 8cpu on `bigmemh`, as we only have 64 slots on this queue.
 
-`serial`: These are the older serial nodes. Here jobs will keep the allocated hardware until it's done or there's a system or power failure. For many jobs not needing high memory, the serial queue is still the way to go. There are many hundreds of cpu there, and we have guaranteed access to 128 of them. Note that each node in this queue only has 16 cpu and 24G of RAM, so plan your scripts accordingly. 
-
-NOTE: The serial queue is unregulated and may be subject to large array jobs with long run times (from personal experience). 
+`med`: These are the older parallel nodes. For many jobs not needing high memory, the parallel queue is still the way to go. There are many hundreds of cpu there, but we only have access to them at medium priority. Note that each node in this queue only has 24 cpu and 32G of RAM, so plan your scripts accordingly. 
 
 To use these, we specify the partition in either `sbatch` or our batch script itself.
 
@@ -215,9 +213,9 @@ You can also submit jobs to a specific node in bigmem (say bigmem9) by including
 We submit our batch scripts with `sbatch`. For example, we can submit
 the `steve.sh` job (assuming it's in a `scripts/` directory):
 
-    $ sbatch -p serial scripts/steve.sh
+    $ sbatch -p bigmemm scripts/steve.sh
 
-The -p and -t are both necessary.  Most people will want to submit to the serial partition, indicated by -p serial. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). Alternatively, you can use the --time flag, it works similarly. It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
+The -p and -t are both necessary.  Most people will want to submit to the bigmemm partition, indicated by -p bigmemm. You also must set a time limit after which your job will be automatically terminated using -t; here we have chosen two hours by indicating hours, minutes, and seconds (-t 2:00:00). Alternatively, you can use the --time flag, it works similarly. It is good to pick a time beyond what you think you need (e.g. twice as much time as you think it needs).
 
 It's that easy! After submitting jobs, check with `squeue` that it's
 still running (and didn't immediately fail, do to syntax error or a
@@ -247,7 +245,7 @@ more available than it does. This really gums up the works, so don't
 do this. To specify the number of tasks (roughly, number of
 processes), use `sbatch --ntasks=x` where `x` is the number.
 
-Farm assigns each CPU/task 8GB of memory by default for all bigmem queues, and 1.5GB of memory per CPU/task for the serial queue. In order to suspend jobs on the bigmemm and bigmeml queues, farm has changed how memory can be requested. Now, even if you need only 1 CPU and 128Gb of memory, 16 CPU will be counted against the lab's allotment. Warn others if you will be monopolizing lab resources accordingly!
+Farm assigns each CPU/task 8GB of memory by default for all bigmem queues, and 2.6GB of memory per CPU/task for the parallel queue. In order to suspend jobs on the bigmemm and bigmeml queues, farm has changed how memory can be requested. Now, even if you need only 1 CPU and 128Gb of memory, 16 CPU will be counted against the lab's allotment. Warn others if you will be monopolizing lab resources accordingly!
 
 ## Array jobs
 
@@ -311,6 +309,12 @@ Use `df -h` to check the size of your drive, it's total storage being used, how 
     nas-8-0:/export/1/sbhadral     11T  7.9T  2.3T  78% /home/sbhadral
 
 Looks like it's time for me to start cleaning up my directories...
+
+## Shared scratch space
+
+Each node has a `/scratch/` directory, which you can use to write intermediate files. But as this is space shared across all Farm users, you need to remove files when you are finished. Usually, you can do this with `rm` within your submission script, but sometimes files can be left behind, like if your script encounters errors before erasing the file. 
+
+If this happens in an array job, you might not know which nodes to clean up. First, find all nodes that might be affected with `sinfo`, then loop through the nodelist to ssh and remove files `for i in `scontrol show hostname c8-[62-64,67-77,87-89,91-96] `; do echo $i; ssh $i rm -rf /scratch/mstitzer/*;done` 
 
 ## Transferring Big Data onto Farm (`screen` and `rsync` )
 
