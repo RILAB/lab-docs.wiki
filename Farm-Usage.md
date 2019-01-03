@@ -196,6 +196,12 @@ Do **not** use this if you have spaces in your file name. We could use `-print0`
 
 `med`: These are the older parallel nodes. For many jobs not needing high memory, the parallel queue is still the way to go. There are many hundreds of cpu there, but we only have access to them at medium priority. Note that each node in this queue only has 24 cpu and 32G of RAM, so plan your scripts accordingly. 
 
+`high2`: These are the nodes Jeff paid for. Users in Jeff's group can use up to 512GB ram and 128 CPUs.
+
+`med2`: "fair" share of idle nodes, might be suspended. Priority = 20, which let you get 2/8th of idle nodes if it's contended, and up to 100% of the 8 nodes if not.
+
+`low2`: "fair" share of idle nodes, might be killed and rescheduled. Priority = 20, which let you get 2/8th of idle nodes if it's contended, and up to 100% of the 8 nodes if not.
+
 To use these, we specify the partition in either `sbatch` or our batch script itself.
 
 To do so with `sbatch`, do:
@@ -315,6 +321,8 @@ Looks like it's time for me to start cleaning up my directories...
 Each node has a `/scratch/` directory, which you can use to write intermediate files. But as this is space shared across all Farm users, you need to remove files when you are finished. Usually, you can do this with `rm` within your submission script, but sometimes files can be left behind, like if your script encounters errors before erasing the file. 
 
 If this happens in an array job, you might not know which nodes to clean up. First, find all nodes that might be affected with `sinfo`, then loop through the nodelist to ssh and remove files ``for i in `scontrol show hostname c8-[62-64,67-77,87-89,91-96] `; do echo $i; ssh $i rm -rf /scratch/mstitzer/*;done``
+
+In addition, we has a group scratch directory `/group/jriscratch`. They are raid0 so no protection or backup. The idea is to use those as a scratch drive when running something super I/O intensive. Should be many times faster than writing to local scratch. Please note it’s only 2Tb for whole lab so you can NOT store anything there. Just for scratch purposes. Probably a good idea to mention in #farm_issue channel on slack if you plan to use it so it doesn’t fill up.
 
 ## Transferring Big Data onto Farm (`screen` and `rsync` )
 
