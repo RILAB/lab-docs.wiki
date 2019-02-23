@@ -1,6 +1,6 @@
-Or how to install a progam, make it a module, create a virtual environment, and use them together. Using miniconda3 and SMC++ as an example. (SMC++ has disappeared from farm's miniconda3 -AKA conda3/bio3- install more than once and I needed a reliable installation.) *Disclaimer: Works as intended but may not be the best method*
+Or how to [install a program](#install), [make it a module](#module), [create a virtual environment](#virtualenv), and [use them together in a script](#script). Using miniconda3 and SMC++ as an example. (SMC++ has disappeared from farm's miniconda3 -AKA conda3/bio3- install more than once and I needed a reliable installation.) *Disclaimer: Works as intended but may not be the best method*
 
-**INSTALL THE PROGRAM**
+<a name="install"></a>**INSTALL THE PROGRAM**
 
 First, get the Miniconda3 install file
 
@@ -11,8 +11,9 @@ Install to your chosen directory
 ```bash ./Miniconda3-latest-Linux-x86_64.sh -b -p $HOME/Software/miniconda3```
 
 * (flags: `-b` forced unattended installation; `-p` indicates the installation path)
+* *Note:* Also see the more comprehensive information about [software installation on farm](https://github.com/RILAB/lab-docs/wiki/Farm-Software-Installation)
  
-**CREATE A PERSONAL MODULE**
+<a name="module"></a>**CREATE A PERSONAL MODULE**
 
 Create your personal modules directory
 
@@ -39,7 +40,7 @@ Add to your available modules
 * *Note:* `module avail` will now show your personal modules under first section, in my case `/home/dmvelasc/MyModules`
 * *Note:* `module use $HOME/MyModules` and `export MODULEPATH=$HOME/MyModules:$MODULEPATH` only temporarily save `$HOME/MyModules` in the `$MODULEPATH`.
 
-**CREATE A VIRTUAL ENVIRONMENT**
+<a name="virtualenv"></a>**CREATE A VIRTUAL ENVIRONMENT**
 
 Load your miniconda module
 
@@ -67,7 +68,7 @@ Install SMC++
 
 * *Note:* Do not do this on the head node use an [interactive session](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)*
 
-**USE YOUR NEW MODULE AND VIRTUAL ENVIRONMENT IN A SCRIPT**
+<a name="script"></a>**USE YOUR NEW MODULE AND VIRTUAL ENVIRONMENT IN A SCRIPT**
 
 You will need to include the following lines, with full paths, in your script after the header, etc.
 
