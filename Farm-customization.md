@@ -10,7 +10,7 @@ Install to your chosen directory
 
 ```bash ./Miniconda3-latest-Linux-x86_64.sh -b -p $HOME/Software/miniconda3```
 
-(flags: `-b` forced unattended installation; `-p` indicates the installation path)
+* (flags: `-b` forced unattended installation; `-p` indicates the installation path)
  
 **CREATE A PERSONAL MODULE**
 
@@ -18,23 +18,26 @@ Create your personal modules directory
 
 ```mkdir -p $HOME/MyModules/miniconda3```
 
-*Note:* miniconda3 was not a module listed in `module avail` for the cluster therefore it was okay to use, however, I think you can name the module whatever you want.
+* *Note:* miniconda3 was not a module listed in `module avail` for the cluster therefore it was okay to use, however, I think you can name the module whatever you want.
 
 Copy the module file for miniconda (i.e. conda3) to your personal modules directory
 
 ```cp /share/apps/modulefiles/hpc/conda3/1.0 $HOME/MyModules/miniconda3```
 
 Modify the `setenv` in `$HOME/MyModules/miniconda3/1.0` to the user installation
-Original: `setenv CONDA3_HOME /share/apps/conda3/miniconda3`
-Modified: `setenv MINICONDA3_HOME /<full path to program here>/miniconda3`
-*Note:* modified CONDA3\_HOME throughout 1.0 file to MINICONDA3\_HOME for consistency)
+
+* Original: `setenv CONDA3_HOME /share/apps/conda3/miniconda3`
+
+* Modified: `setenv MINICONDA3_HOME /<full path to program here>/miniconda3`
+
+* *Note:* modified CONDA3\_HOME throughout 1.0 file to MINICONDA3\_HOME for consistency)
 
 Add to your available modules
 
 ```module use $HOME/MyModules```
 
-*Note:* `module avail` will now show your personal modules under first section, in my case `/home/dmvelasc/MyModules`
-*Note:* `module use $HOME/MyModules` and `export MODULEPATH=$HOME/MyModules:$MODULEPATH` only temporarily save $HOME/MyModules in the $MODULEPATH.
+* *Note:* `module avail` will now show your personal modules under first section, in my case `/home/dmvelasc/MyModules`
+* *Note:* `module use $HOME/MyModules` and `export MODULEPATH=$HOME/MyModules:$MODULEPATH` only temporarily save `$HOME/MyModules` in the `$MODULEPATH`.
 
 **CREATE A VIRTUAL ENVIRONMENT**
 
@@ -42,7 +45,7 @@ Load your miniconda module
 
 ```module load miniconda3```
 
-*Note:* Be sure to add your module to the module list with `module use $HOME/MyModules` before calling it
+* *Note:* Be sure to add your module to the module list with `module use $HOME/MyModules` before calling it
 
 Create a virtual environments directory
 
@@ -52,7 +55,7 @@ Create the desired virtual environment
 
 ```virtualenv -p python3 .virtualenvs/smcpp```
 
-*Note:* the `-p` flag specifies the python version to use, can be even more version-specific if that version is installed
+* *Note:* the `-p` flag specifies the python version to use, can be even more version-specific if that version is installed
 
 Activate the virtual environment
 
@@ -62,7 +65,7 @@ Install SMC++
 
 ```conda install -c terhorst -c bioconda smcpp```
 
-*Note:* Do not do this on the head node use an [interactive session](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)*
+* *Note:* Do not do this on the head node use an [interactive session](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)*
 
 **USE YOUR NEW MODULE AND VIRTUAL ENVIRONMENT IN A SCRIPT**
 
@@ -75,7 +78,7 @@ source <full path here>/.virtualenvs/smcpp/bin/activate
 set -u
 ```
 
-*Note:* the `set +u` and `set -u` are workarounds to an [unbound variable problem in the activate script](http://redsymbol.net/articles/unofficial-bash-strict-mode/#sourcing-nonconforming-document) when using `set -u` in the bash script
+* *Note:* the `set +u` and `set -u` are workarounds to an [unbound variable problem in the activate script](http://redsymbol.net/articles/unofficial-bash-strict-mode/#sourcing-nonconforming-document) when using `set -u` in the bash script
 
 Then carry on as normal in your script with bash and SMC++ commands
 
