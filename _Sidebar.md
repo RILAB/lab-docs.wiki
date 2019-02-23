@@ -2,6 +2,7 @@
 * [Home](https://github.com/RILAB/lab-docs/wiki)
 
 **Farm Subwiki**
+* [Farm Information](https://wiki.cse.ucdavis.edu/support/systems/farm)
 * [Account Set Up](https://github.com/RILAB/lab-docs/wiki/Farm-Account-Set-Up)
 * [Usage](https://github.com/RILAB/lab-docs/wiki/Farm-Usage)
 * [Data Transfer](https://github.com/RILAB/lab-docs/wiki/Farm-Data-Transfer)
