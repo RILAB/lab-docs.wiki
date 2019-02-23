@@ -7,6 +7,7 @@
 * [Data Transfer](https://github.com/RILAB/lab-docs/wiki/Farm-Data-Transfer)
 * [Interactive Use](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)
 * [Software Installation](https://github.com/RILAB/lab-docs/wiki/Farm-Software-Installation)
+* [Customization](https://github.com/RILAB/lab-docs/wiki/Farm-customization)
 * [Productivity Tips](https://github.com/RILAB/lab-docs/wiki/Farm-Productivity-Tips)
 * [Other Tips and Tricks](https://github.com/RILAB/lab-docs/wiki/Farm-Tips-and-Tricks)
 * [Emailing Help](https://github.com/RILAB/lab-docs/wiki/Farm-Emailing-Help)
