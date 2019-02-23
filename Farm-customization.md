@@ -1,4 +1,4 @@
-Or how to [install a program](#install), [make it a module](#module), [create a virtual environment](#virtualenv), and [use them together in a script](#script). Using miniconda3 and SMC++ as an example. (SMC++ has disappeared from farm's miniconda3 -AKA conda3/bio3- install more than once and I needed a reliable installation.) *Disclaimer: Works as intended but may not be the best method*
+Or how to [install a program](#install), [make it a module](#module), [create a virtual environment](#virtualenv), and [use them together in a script](#script). Using miniconda3 and SMC++ as an example. (SMC++ has disappeared from farm's miniconda3 -AKA conda3/bio3- install more than once and a reliable installation was needed.) *Disclaimer: Works as intended but may not be the best method*
 
 <a name="install"></a>**INSTALL THE PROGRAM**
 
@@ -37,7 +37,7 @@ Add to your available modules
 
 ```module use $HOME/MyModules```
 
-* *Note:* `module avail` will now show your personal modules under first section, in my case `/home/dmvelasc/MyModules`
+* *Note:* `module avail` will now show your personal modules under the first section listed, in my case `/home/dmvelasc/MyModules`
 * *Note:* `module use $HOME/MyModules` and `export MODULEPATH=$HOME/MyModules:$MODULEPATH` only temporarily save `$HOME/MyModules` in the `$MODULEPATH`.
 
 <a name="virtualenv"></a>**CREATE A VIRTUAL ENVIRONMENT**
@@ -72,10 +72,11 @@ Install SMC++
 
 You will need to include the following lines, with full paths, in your script after the header, etc.
 
-```module use /home/dmvelasc/MyModules
+```module use /<full path>/MyModules
+module use /<full path>/MyModules
 module load miniconda3
 set +u
-source <full path here>/.virtualenvs/smcpp/bin/activate
+source <full path>/.virtualenvs/smcpp/bin/activate
 set -u
 ```
 
