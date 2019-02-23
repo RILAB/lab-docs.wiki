@@ -4,7 +4,7 @@
 **Farm Subwiki**
 * [Farm Information](https://wiki.cse.ucdavis.edu/support/systems/farm)
 * [Account Set Up](https://github.com/RILAB/lab-docs/wiki/Farm-Account-Set-Up)
-* [Usage](https://github.com/RILAB/lab-docs/wiki/Farm-Usage)
+* [Usage](https://github.com/RILAB/lab-docs/wiki/Using-Farm)
 * [Data Transfer](https://github.com/RILAB/lab-docs/wiki/Farm-Data-Transfer)
 * [Interactive Use](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)
 * [Software Installation](https://github.com/RILAB/lab-docs/wiki/Farm-Software-Installation)
