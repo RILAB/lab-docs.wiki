@@ -3,7 +3,7 @@ cover authentication, installing programs, and give a few examples.
 
 ## Creating an SSH Key and Farm Account
 
-In order to create an account on farm you need to have an SSH public key. This key is a file created on your
+In order to create an account on [farm](https://wiki.cse.ucdavis.edu/support/systems/farm) you need to have an SSH public key. This key is a file created on your
 local computer (not Farm) that allows you to authenticate with
 Farm.
 
