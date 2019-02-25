@@ -66,7 +66,7 @@ Install SMC++
 
 ```conda install -c terhorst -c bioconda smcpp```
 
-* *Note:* Do not do this on the head node use an [interactive session](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)*
+* *Note:* DO NOT DO THIS ON THE HEAD NODE use an [interactive session](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)
 
 <a name="script"></a>**USE YOUR NEW MODULE AND VIRTUAL ENVIRONMENT IN A SCRIPT**
 
