@@ -31,7 +31,7 @@ Modify the `setenv` in `$HOME/MyModules/miniconda3/1.0` to the user installation
 
 * Modified: `setenv MINICONDA3_HOME /<full path to program here>/miniconda3`
 
-* *Note:* modified CONDA3\_HOME throughout 1.0 file to MINICONDA3\_HOME for consistency)
+* *Note:* modified CONDA3\_HOME throughout 1.0 file to MINICONDA3\_HOME to ensure proper functioning
 
 Add to your available modules
 
