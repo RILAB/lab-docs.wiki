@@ -161,8 +161,8 @@ Try running this test script:
     #!/bin/bash -l
     #SBATCH -D /home/USERNAME
     #SBATCH -J bob
-    #SBATCH -o /home/USERNAME/out-%j.txt
-    #SBATCH -e /home/USERNAME/error-%j.txt
+    #SBATCH -o /home/USERNAME/out-%A.%a.txt
+    #SBATCH -e /home/USERNAME/error-%A.%a.txt
     #SBATCH -t 24:00:00
     #SBATCH --array=0-8
 
@@ -174,7 +174,7 @@ Try running this test script:
 
     echo "$block is $min" 
 
-Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  Try launching this using `sbatch -p bigmem` and `sbatch -p med` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
+Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  `%A` will become the job number, and `%a%` the number of the particular iteration of the array. Try launching this using `sbatch -p bigmem` and `sbatch -p med` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
 
 Array jobs can also process a fixed number of files. This set of files can be streamed into `sed` which grabs the appropriate line (given by the array job), and then passes that to the pipeline. It's wise to use `sort` (with `-s` for stable) to ensure your input order does not change. For example:
 
