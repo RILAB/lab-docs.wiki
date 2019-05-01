@@ -150,7 +150,7 @@ error). If you keep trying something and it doesn't log the error,
 make sure all these directories exist.
 
 As mentioned, the jobname is how you distinguish your jobs in
-`squeue`. If we ran this, we'd see "steve" in the JOBS column.
+`squeue`. If we ran this, we'd see "steve" in the JOBS column. Note that the `%j` in the error/out files will be the job number, not the name.
 
 The time limit for the job should be greater than the estimated time to complete your job. Time-and-a-half or twice as much time as you think it will take are good rules. If your job reaches this time limit it will be killed. It's frustrating to lose a job because you underestimate the time. Alternatively, you can set this with the --time flag (instead of -t, e.g. --time=1-00:00 sets a time limit of one day)
 
@@ -174,7 +174,7 @@ Try running this test script:
 
     echo "$block is $min" 
 
-Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  `%A` will become the job number, and `%a%` the number of the particular iteration of the array. Try launching this using `sbatch -p bigmem` and `sbatch -p med` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
+Make sure you switch your user name for USERNAME.  You should see a bunch of files named "error" and "out" show up in your home directory.  `%A` will become the job number, and `%a` the number of the particular iteration of the array. Try launching this using `sbatch -p bigmem` and `sbatch -p med` to make sure you have access to both queues. More info on array jobs can be found [below](https://github.com/RILAB/lab-docs/wiki/Using-Farm#array-jobs).
 
 Array jobs can also process a fixed number of files. This set of files can be streamed into `sed` which grabs the appropriate line (given by the array job), and then passes that to the pipeline. It's wise to use `sort` (with `-s` for stable) to ensure your input order does not change. For example:
 
