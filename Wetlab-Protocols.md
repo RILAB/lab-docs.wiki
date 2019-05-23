@@ -28,3 +28,4 @@
 
 [Tissue collection for 96 wells DNA extraction](https://docs.google.com/file/d/0B-69SQ35pzHbekxLWjZMa0ppVGs/edit)
 
+[Tripsicum Seed Germination](https://drive.google.com/file/d/1Gn-dwsRGMtp-geONuJz8_GmFQH3yaJuX/view?usp=sharing)
