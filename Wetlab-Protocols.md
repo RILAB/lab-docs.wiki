@@ -4,6 +4,8 @@
 
 [Picogreen quantitation](https://docs.google.com/document/d/1BCx7Zn1b6sE2SBpxsx0_7wVUDVe5IHvJgFS7CQVeM9c/edit?hl=en_US&authkey=CK_fh9cE&pli=1)
 
+[SPRI Bead Preparation](https://drive.google.com/file/d/1mIE_KtpIT0Wjn0FXbOX-s1u8h-Nvfdbh/view?usp=sharing)
+
 [Sanger Sequencing at Core](https://docs.google.com/document/d/16Jl01bMZvhvSOE3k1GK9sqVczj9Wi7a3uRMlKJQhLXE/edit?hl=en&authkey=CJLKi2E&pli=1)
 
 [Nuclei isolation](https://docs.google.com/document/d/1Tmd4GWRQ7zKyQadyujD9PNYZSqQDXbhXIpl7t9FoCL4/edit?hl=en_US&authkey=COq2jdsD&pli=1)
