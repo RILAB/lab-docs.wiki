@@ -1,0 +1,1 @@
+[Ginny Walbot's guide to growing corn](https://web.stanford.edu/~walbot/methods/corn_guide.pdf)
