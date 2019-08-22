@@ -299,9 +299,17 @@ An extension of **Monitoring Stuff**, you should also monitor the amount of spac
 
 Good cluster practice involves realizing that many things on the cluster are shared, that includes storage. Currently, there is ~45 Tb of space for the entire lab. That sounds like a lot, but after data and outputs are generated from the many jobs you are bound to run, the cluster will begin to feel a little too clustered. 
 
-Use `du -sh` to check the amount of storage being used in any given directory. Just `cd` to the directory of your choice and enter that command and options. **Check directory size regularly**.
+Use `du -sh` to check the amount of storage being used in any given directory. 
+Just `cd` to the directory of your choice and enter that command and options. 
+**Check directory size regularly**.
+Please limit your home directory (`~/`, which equals `/home/yourusernamehere/`) to 1 Tb of disk space.
 
-Use `df -h` to check the size of your drive, it's total storage being used, how much you have left on your drive, and where that drive is mounted.
+If you need more space, we have access to several shared drives, including `/group/jrigrp2`, `/group/jrigrp4`, `/group/jrigrp7`, and several other numbers.
+If you are starting a project that you anticipate will take over 500 Gb of space, check shared drives (e.g. `df -h /group/jrigrp7`) to find one with enough space, and make a new directory for your project there. 
+Let others know on slack (#farm_issues) how much space you anticipate using. 
+
+
+Use `df -h` to check the size of your drive, its total storage being used, how much you have left on your drive, and where that drive is mounted.
 
     $ df -h
     Filesystem                    Size  Used Avail Use% Mounted on
@@ -314,7 +322,6 @@ Use `df -h` to check the size of your drive, it's total storage being used, how 
     none                          100M     0  100M   0% /run/user
     nas-8-0:/export/1/sbhadral     11T  7.9T  2.3T  78% /home/sbhadral
 
-Looks like it's time for me to start cleaning up my directories...
 
 ## Shared scratch space
 
