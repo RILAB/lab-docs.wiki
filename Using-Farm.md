@@ -297,7 +297,7 @@ You can monitor jobs a few ways:
 
 An extension of **Monitoring Stuff**, you should also monitor the amount of space you data and files are taking up. 
 
-Good cluster practice involves realizing that many things on the cluster are shared, that includes storage. Currently, there is ~45 Tb of space for the entire lab. That sounds like a lot, but after data and outputs are generated from the many jobs you are bound to run, the cluster will begin to feel a little too clustered. 
+Good cluster practice involves realizing that many things on the cluster are shared, that includes storage. Currently, there is ~80 Tb of space for the entire lab. That sounds like a lot, but after data and outputs are generated from the many jobs you are bound to run, the cluster will begin to feel a little too clustered. (As an example, fastq files from 8 maize individuals sequenced to 30X will already be close to 1Tb of space if not compressed).
 
 Use `du -sh` to check the amount of storage being used in any given directory. 
 Just `cd` to the directory of your choice and enter that command and options. 
