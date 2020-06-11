@@ -1,7 +1,7 @@
 In scientific computing, we usually need to work
 interactively. Normally we interact with SLURM by submitting batch
 scripts with `sbatch`. To work with the cluster interactively, we need
-to use `srun`.
+to use `srun`. As these jobs may often take some time, it is usually recommended to run them from within a [screen](https://github.com/RILAB/lab-docs/wiki/Using-Farm#transferring-big-data-onto-farm-screen-and-rsync-)  login.
 
 ## Workflow: Using a bigmem Machine for an Interactive R Session
 
