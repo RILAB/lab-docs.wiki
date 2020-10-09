@@ -1,5 +1,5 @@
 Farm is the College of Agriculture and Environmental Sciences computer
-cluster that runs Ubuntu Linux version 13.04. It's our primary high
+cluster that runs Ubuntu Linux version 18.04. It's our primary high
 performance computing resource in the Ross-Ibarra lab.
 
 This document serves as a reference for the most commonly used SLURM
