@@ -1,6 +1,6 @@
 ### Emailing Help on Farm
 
-The syasadmins that run Farm are awesome.  You can email them at help@cse.ucdavis.edu. But they run a number of clusters on campus and have lots to do. Please do not bug them for routine questions ("how do I log into a compute node?"), as those should be covered elsewhere on this wiki, on google, or can be answered by someone else in the lab.
+The syasadmins that run Farm are awesome.  You can email them at farm-hpc@ucdavis.edu. But they run a number of clusters on campus and have lots to do. Please do not bug them for routine questions ("how do I log into a compute node?"), as those should be covered elsewhere on this wiki, on google, or can be answered by someone else in the lab.
 
 In order to help them help you, include the following any time you email for help:
 
