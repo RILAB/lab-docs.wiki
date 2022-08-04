@@ -9,6 +9,7 @@ Computing:
  - Local lab server: ssh to 169.237.206.55, login id = rilab, ask for password.
  
 Maize information:
+ - [100 things to know about maize](https://docs.google.com/document/d/1D2Op1eGcLWsLdhzLysdC-99SnAuER5I-NT_Er8oh1Z4/edit)
  - [[Maize Genome Resources]]: An index of maize genome resources.
  - [[Maize Community Links]]: Panzea, and other collaborator resources.
  - [[Maize literature]]: Articles, books, etc.
