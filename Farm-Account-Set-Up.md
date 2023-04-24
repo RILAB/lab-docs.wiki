@@ -44,4 +44,4 @@ Farm.
 
 Your public key is in a file called `id_rsa.pub`. 
 
-3. Attach `id_rsa.pub` to the [application form](http://wiki.cse.ucdavis.edu/cgi-bin/index2.pl) for an account. Make sure to ask to be part of the Ross-Ibarra group. Note that the admins and Jeff have access to log into your account if needed; signing up for an account on the cluster constitutes permission to allow this access.
+3. Attach `id_rsa.pub` to the [application form](https://hippo.ucdavis.edu/Farm/active) for an account. Make sure to ask to be part of the Ross-Ibarra group. Note that the admins and Jeff have access to log into your account if needed; signing up for an account on the cluster constitutes permission to allow this access.
