@@ -1,13 +1,6 @@
-## Instructions use port 2022 to transfer the data
+## Instructions use port 2022 to transfer data
 
-### log into port 2022
-- Farm cluster has a dedicated port (-p 2022) to transfer the big data such as `rsync`, `wget`, iplant transfer et al. This way you can avoid messing up the farm head node, which would slow down everyone using the farm cluster.
-
-- If you follow Jeff's lab farm documents to set up your farm log in. You need to type following to log into port 2022:
-
-     `$ ssh -p 2022 farm`
-
-### Use screen command after log into port 2022
+### Use screen command after log in
 - After you log into the farm cluster, you can type `screen` command in your terminal, afterwards press `Return` to start. Now you can type you favorite `wget`/`rsync` command to download/transfer the data. When you `wget`/`rsync` command starts, type `control+A+Z` it would put your screen working in the background. If you want to resume your screen, type `screen -list` it would list all your screen working in the background and you will see the list of screen as below.
 
      There is a screen on:
@@ -22,7 +15,7 @@
 ### Using rsync from your own computer
 - Another way to transfer files is to run rsync from your local machine. To do this with port 2022, type:
 
-    `$ rsync -avz -e 'ssh -p 2022' [path file comes from] [path file goes to]`
+    `$ rsync -avz -e 'ssh' [path file comes from] [path file goes to]`
 
 ### Instructions to download and upload data from iplant
 - Now many people store the raw data on the iplant. If you want to download the data from iplant, be careful sometimes the connection would break before you finish uploading or downloading the files, and you can use below to avoid the problem (at least working for me):
