@@ -1,4 +1,4 @@
-## Instructions use port 2022 to transfer data
+## Instructions to transfer data
 
 ### Use screen command after log in
 - After you log into the farm cluster, you can type `screen` command in your terminal, afterwards press `Return` to start. Now you can type you favorite `wget`/`rsync` command to download/transfer the data. When you `wget`/`rsync` command starts, type `control+A+Z` it would put your screen working in the background. If you want to resume your screen, type `screen -list` it would list all your screen working in the background and you will see the list of screen as below.
@@ -13,7 +13,7 @@
   it would go back your previous `wget`/`rsync` command. If you want to exit the screen, then type `exit`.
 
 ### Using rsync from your own computer
-- Another way to transfer files is to run rsync from your local machine. To do this with port 2022, type:
+- Another way to transfer files is to run rsync from your local machine. To do this, type:
 
     `$ rsync -avz -e 'ssh' [path file comes from] [path file goes to]`
 
