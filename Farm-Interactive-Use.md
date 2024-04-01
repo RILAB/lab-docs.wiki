@@ -9,11 +9,15 @@ First, calculate how much memory you need in
 megabytes. 1 gigabyte is 1024 megabytes. You can also use Google,
 i.e. [16GB in megabytes](https://www.google.com/search?q=16GB+in+megabytes&oq=16GB+in+megabytes&aqs=chrome..69i57j0.2550j0j7&sourceid=chrome&espv=210&es_sm=91&ie=UTF-8).
 
-You can launch either `bash` or `R`. `Bash` will give you
-a shell, from which you can launch `R`. Or you can launch `R` directly.
+The best approach is to use the implementation of R Studio available on Farm [here](https://ondemand.farm.hpc.ucdavis.edu/pun/sys/dashboard)
+
+Alternatively, you can launch `bash` which will give you
+a shell, from which you can launch `R`. 
 
     $ ssh -X farm
-	$ srun -p bigmemh -t 2:00:00 --mem 16384 --pty R
+	$ srun -p bigmemh -t 2:00:00 --mem 16384 --pty bash  
+    $ module load R  
+    $ R  
 
 This will open up an `R` session directly on your local machine, and from there you
 can work with it interactively.
