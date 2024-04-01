@@ -33,5 +33,5 @@ To clone this lab wiki, use:
     $ git clone git@github.com:RILAB/lab-docs.wiki.git lab-wiki
 
 Then, edit each file in your text editor, commit the changes, and push
-them. If you're denied access to push, let Vince know. For more
+them. If you're denied access to push, let Jeff know. For more
 information, see [[Contributing to the Lab Wiki]].
