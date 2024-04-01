@@ -2,7 +2,7 @@
 
 Computing:
  - [[Using Farm]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
- - A great [intro to Using Farm](https://www.michaelc-m.com/farm-cluster-intro/) and how to run R.
+ - A great [intro to Using Farm](https://www.michaelc-m.com/farm-cluster-intro/) and how to run R (note the interactive R instructions here are outdated, use [this](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use) instead.
  - A second [introduction to Farm](https://github.com/RILAB/lab-docs/blob/master/pages/FARM_Tutorial.html) (download html and open locally)
  - [[Git Best Practices]]: Resources and Tips on how to use Git.
  - [[Code Styleguides]]: Links to Google's Code Styleguides which should be roughly adopted in the lab.
