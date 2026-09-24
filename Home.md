@@ -5,8 +5,6 @@ Computing:
  - [[Farm Tips and Tricks]]: Monitoring jobs and lab resources, job efficiency, restartable `low` jobs, scratch, GPUs.
  - [[Farm Software Installation]]: Modules, conda/mamba, R packages, compiling.
  - [[Using Hive]]: The other HPC@UCD cluster the lab uses (same `/quobyte` storage).
- - [[Git Best Practices]]: Resources and Tips on how to use Git.
- - [[Code Styleguides]]: Links to Google's Code Styleguides which should be roughly adopted in the lab.
  
 Maize information:
  - [100 things to know about maize](https://docs.google.com/document/d/1D2Op1eGcLWsLdhzLysdC-99SnAuER5I-NT_Er8oh1Z4/edit)
