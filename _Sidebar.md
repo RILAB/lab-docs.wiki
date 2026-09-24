@@ -1,20 +1,14 @@
 **RILab Wiki**
 * [Home](https://github.com/RILAB/lab-docs/wiki)
 
-**Farm Subwiki**
-* [Farm Information](https://wiki.cse.ucdavis.edu/support/systems/farm)
-* [How to Use](https://github.com/RILAB/lab-docs/wiki/Using-Farm)
-* [Account Set Up](https://github.com/RILAB/lab-docs/wiki/Farm-Account-Set-Up)
-* [Data Transfer](https://github.com/RILAB/lab-docs/wiki/Farm-Data-Transfer)
-* [Interactive Use](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use)
+**Computing (Farm & Hive)**
+* [Using Farm: start here](https://github.com/RILAB/lab-docs/wiki/Using-Farm)
+* [Farm Tips and Tricks](https://github.com/RILAB/lab-docs/wiki/Farm-Tips-and-Tricks)
 * [Software Installation](https://github.com/RILAB/lab-docs/wiki/Farm-Software-Installation)
-* [Customization](https://github.com/RILAB/lab-docs/wiki/Farm-customization)
-* [Productivity Tips](https://github.com/RILAB/lab-docs/wiki/Farm-Productivity-Tips)
-* [Other Tips and Tricks](https://github.com/RILAB/lab-docs/wiki/Farm-Tips-and-Tricks)
-* [Emailing Help](https://github.com/RILAB/lab-docs/wiki/Farm-Emailing-Help)
+* [Using Hive](https://github.com/RILAB/lab-docs/wiki/Using-Hive)
+* [HPC@UCD docs](https://docs.hpc.ucdavis.edu)
 
 **Other Computing Information**
-* [Basics of SSH and SCP](https://github.com/RILAB/lab-docs/wiki/Basics-of-SSH-and-SCP)
 * [Code Styleguides](https://github.com/RILAB/lab-docs/wiki/Code-Styleguides)
 * [Git Best Practices](https://github.com/RILAB/lab-docs/wiki/Git-Best-Practices)
 

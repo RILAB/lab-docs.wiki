@@ -1,12 +1,12 @@
 ## Contents
 
 Computing:
- - [[Using Farm]]: How to use the College of Agricultural and Environmental Sciences computing cluster.
- - A great [intro to Using Farm](https://www.michaelc-m.com/farm-cluster-intro/) and how to run R (note the interactive R instructions here are outdated, use [this](https://github.com/RILAB/lab-docs/wiki/Farm-Interactive-Use) instead).
- - A second [introduction to Farm](https://github.com/RILAB/lab-docs/blob/master/pages/FARM_Tutorial.html) (download html and open locally)
+ - [[Using Farm]]: **Start here.** Accounts, SSH keys, logging in, `high` vs `low`, batch and interactive jobs, storage.
+ - [[Farm Tips and Tricks]]: Monitoring jobs and lab resources, job efficiency, restartable `low` jobs, scratch, GPUs.
+ - [[Farm Software Installation]]: Modules, conda/mamba, R packages, compiling.
+ - [[Using Hive]]: The other HPC@UCD cluster the lab uses (same `/quobyte` storage).
  - [[Git Best Practices]]: Resources and Tips on how to use Git.
  - [[Code Styleguides]]: Links to Google's Code Styleguides which should be roughly adopted in the lab.
- - Local lab server: ssh to 169.237.206.55, login id = rilab, ask for password.
  
 Maize information:
  - [100 things to know about maize](https://docs.google.com/document/d/1D2Op1eGcLWsLdhzLysdC-99SnAuER5I-NT_Er8oh1Z4/edit)
