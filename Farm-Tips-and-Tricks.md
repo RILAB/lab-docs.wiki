@@ -47,29 +47,47 @@ Cluster-wide:
 
 ## After a job finishes: how much did it actually use?
 
-`seff` isn't installed on Farm. Use `sacct` instead:
+`seff` isn't installed on Farm or Hive. `sacct` covers it:
 
-    sacct -j JOBID --format=JobID,JobName%20,State,Elapsed,TotalCPU,AllocCPUS,ReqMem,MaxRSS,ExitCode
-    sacct -S now-2days -X --format=JobID,JobName%20,Partition,State,Elapsed,ExitCode   # your recent jobs
+    sacct -X -S now-7days                               # your past jobs, one line each (default is only since midnight)
+    sacct -j JOBID -o JobID,State,Elapsed,MaxRSS,ExitCode   # why it died (OUT_OF_MEMORY, TIMEOUT...) and peak memory
+    sacct -j JOBID -B                                   # print the batch script you actually submitted
 
-`MaxRSS` is peak memory. `TotalCPU` ÷ (`Elapsed` × `AllocCPUS`) is CPU efficiency. The function below computes both, like `seff` does. Add it to `~/.bashrc`:
+**DIY seff.** Paste this into `~/.bashrc`, then run `myeff JOBID` (for an array task: `myeff 12345_7`):
 
-    jobeff() {
-      sacct -j "$1" -n -P --units=G --format=JobID,State,Elapsed,TotalCPU,AllocCPUS,ReqMem,MaxRSS |
+    myeff() {
+      sacct -j "$1" -P -n --units=G \
+        -o JobID,State,Elapsed,TotalCPU,AllocCPUS,ReqMem,MaxRSS |
       awk -F'|' '
-        function secs(t,  d,a,n){d=0; if(t~/-/){split(t,a,"-");d=a[1];t=a[2]} n=split(t,a,":");
-          if(n==3) return d*86400+a[1]*3600+a[2]*60+a[3]; if(n==2) return d*86400+a[1]*60+a[2]; return t}
-        NR==1{id=$1; st=$2; el=$3; cpu=secs($4); cpus=$5; req=$6}
-        {r=$7; sub(/G/,"",r); if(r+0>mx) mx=r+0}
-        END{w=secs(el)*cpus; printf "Job %s  %s  elapsed %s\nCPU efficiency: %.0f%% of %d CPUs\nMemory: max %.2fG used of %s requested\n",
-            id, st, el, (w?100*cpu/w:0), cpus, mx, req}'
+        function secs(t,   d, a, n, x) {
+          d = 0; if (t ~ /-/) { split(t, x, "-"); d = x[1]; t = x[2] }
+          n = split(t, a, ":")
+          return d*86400 + (n == 3 ? a[1]*3600 + a[2]*60 + a[3] : a[1]*60 + a[2])
+        }
+        $1 !~ /\./ { id=$1; st=$2; wall=$3; el=secs($3); cpu=secs($4); n=$5
+                     req=$6+0; if ($6 ~ /c$/) req *= n }
+        { r = $7+0; if (r > rss) rss = r }
+        END {
+          printf "Job %s  %s  wall %s\n", id, st, wall
+          printf "CPU efficiency: %5.1f%%  (%d cores)\n", (el*n ? 100*cpu/(el*n) : 0), n
+          printf "Mem efficiency: %5.1f%%  (peak %.2f GB of %.2f GB requested)\n", (req ? 100*rss/req : 0), rss, req
+        }'
     }
 
-Run it on a few test jobs before launching a big array, then set `-c` and `--mem` to match (plus some headroom). Over-requesting on `high` uses up the lab's share, and over-requesting on `low` makes you wait longer. `State` = `OUT_OF_MEMORY` or `TIMEOUT` tells you which limit killed a job.
+Example output:
 
-To check a *running* job, use `sstat -j JOBID --format=JobID,AveCPU,MaxRSS` (or `JOBID.batch` for a batch script). You can also open a shell inside the job's allocation and run `top` or `htop`:
+    Job 123  COMPLETED  wall 01:00:00
+    CPU efficiency:  37.5%  (4 cores)
+    Mem efficiency:  21.9%  (peak 3.50 GB of 16.00 GB requested)
 
-    srun --jobid=JOBID --overlap --pty bash -l
+If it shows 0%, the job may have been killed or preempted before any memory was recorded (no `MaxRSS`).
+
+Run `myeff` on a few test jobs before launching a big array, then set `-c` and `--mem` to match (plus some headroom). Over-requesting on `high` uses up the lab's share, and over-requesting on `low` makes you wait longer.
+
+**While a job is running:**
+
+    sstat -j JOBID.batch --format=MaxRSS,AveCPU          # peak memory and average CPU so far
+    srun --jobid=JOBID --overlap --pty bash -l           # shell inside the job's allocation; then run htop to watch it live
 
 ## Making `low` jobs safe to restart
 
@@ -98,7 +116,19 @@ Each job gets its own private `/scratch` and `/tmp` (`$TMPDIR`) on the node's lo
     samtools sort -@ $SLURM_CPUS_PER_TASK -T $TMPDIR/tmp -o sorted.bam input.bam
     cp sorted.bam /quobyte/jrigrp/USERNAME/results/
 
-Anything you don't copy out is lost. Add `#SBATCH --tmp=200G` if you need a lot of local space.
+Anything you don't copy out is lost. To save partial results even if the job fails or hits its time limit, use a trap:
+
+    trap 'cp -r $TMPDIR/results /quobyte/jrigrp/USERNAME/project/ 2>/dev/null' EXIT
+
+Add `#SBATCH --tmp=200G` if you need a lot of local space.
+
+**Arrays hammer `/quobyte`.** When hundreds of array tasks all read the same big file (a reference genome, a big VCF) from `/quobyte`, they overload the shared storage for everyone. Have each task copy it to `$TMPDIR` first and read it from there.
+
+## Storage hygiene
+
+- **Millions of small files** hit inode limits and make `ls` and `rsync` hang. `tar` up finished outputs (`tar czf run1.tar.gz run1/ && rm -r run1/`).
+- **Keep lab files group-writable.** Add `umask 002` to `~/.bashrc` so files you create can be managed by others in `jrigrp`. Before someone leaves the lab, make sure their files on `/quobyte/jrigrp` are readable by the group and handed off.
+- **Find what's using space:** `ncdu /quobyte/jrigrp/USERNAME` (interactive; press `q` to quit).
 
 ## Big memory and GPUs
 
@@ -117,6 +147,17 @@ Run long interactive work and transfers inside `tmux` on the login node so they 
     tmux attach -t work     # reattach
 
 `screen` also works (`screen`, `Ctrl-a d`, `screen -r`).
+
+## AI coding agents on the cluster
+
+Claude Code, Codex, Copilot, and similar tools work on Farm and Hive **through VS Code**. Use VS Code Remote-SSH (to `farm.hpc.ucdavis.edu` or `hive.hpc.ucdavis.edu`), or VS Code Server in Open OnDemand, which runs as a Slurm job on a compute node. Use Hive's OnDemand for this, since Farm's can't see `/quobyte`. Run the agent in VS Code's terminal or extension. **Cursor is not supported. Don't point it at the cluster.**
+
+Ground rules:
+
+- **Work inside a job, not on the login node.** Use OnDemand VS Code, or `srun` an interactive session and run the agent there.
+- **Read every sbatch script the agent writes before it's submitted.** Agents will happily launch hundreds of jobs.
+- **No `rm` or `chmod` by the agent on shared `/quobyte` data.** Let it work on copies.
+- **Follow the [lab AI policy](https://rilab.ucdavis.edu/ai_expectations.html).** What's okay depends on your experience level, and you must validate all AI output.
 
 ## "Argument list too long"
 

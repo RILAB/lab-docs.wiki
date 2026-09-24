@@ -46,7 +46,7 @@ If you use `set -u` in scripts, wrap the activate line in `set +u` / `set -u`. A
     R
     > install.packages("data.table")   # goes to your personal library
 
-R installs into `~/R/...` by default. Set `R_LIBS_USER` to a directory on `/quobyte/jrigrp/USERNAME/` in `~/.Renviron` if your home fills up. RStudio is available through [OnDemand](https://ondemand.farm.hpc.ucdavis.edu).
+R installs into `~/R/...` by default. Set `R_LIBS_USER` to a directory on `/quobyte/jrigrp/USERNAME/` in `~/.Renviron` if your home fills up. RStudio is available through OnDemand. Use [Hive's](https://ondemand.hive.hpc.ucdavis.edu) if you need lab data, since Farm's OnDemand can't see `/quobyte`.
 
 ## 4. Compiling from source
 

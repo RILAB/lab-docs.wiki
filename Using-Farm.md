@@ -55,8 +55,8 @@ The lab has access to two partitions:
 
 **When to use which:**
 
-- **`high`**: long jobs, jobs that can't easily restart, and anything you need done by a deadline. Remember the limits are for the *whole lab*. Before you submit something large (more than 100 CPUs total), check what's in use ([[Farm Tips and Tricks]] shows how) and post in `#farm_issues` on Slack. Memory is usually the binding limit: 1,372 GB ÷ 608 CPUs is only ~2.25 GB per CPU.
-- **`low`**: large arrays of short jobs, anything that can restart safely, overflow when the lab's `high` share is full, and **anything needing more than ~500 GB RAM or a GPU**. `high` has no big-memory or GPU nodes for us. Use `-A jrigrp` on `low` too: the lab's `low` QOS has higher priority than `publicgrp`.
+- **`high`**: long jobs, jobs that can't easily restart, and anything you need done by a deadline. Remember the limits are for the *whole lab*. **Before using more than 100 CPUs or 256 GB RAM on `high`**, check what's in use ([[Farm Tips and Tricks]] shows how) and post in `#farm_issues` on Slack. (No need to post for `low`.) Memory is usually the binding limit: 1,372 GB ÷ 608 CPUs is only ~2.25 GB per CPU.
+- **`low`**: large arrays of short jobs, anything that can restart safely, overflow when the lab's `high` share is full, and **anything needing more than ~500 GB RAM or a GPU** (`--gpus=1` or `--gpus=TYPE:1`). `high` has no big-memory or GPU nodes for us. Use `-A jrigrp` on `low` too: the lab's `low` QOS has higher priority than `publicgrp`.
 
 (Old partitions like `med`, `med2`, `high2`, `low2`, `bigmemh/m/l`, and `bmm` were removed in December 2025. If you see them in an old script, change them.)
 
@@ -89,7 +89,11 @@ Submit it with `sbatch myjob.sh`. Things to know:
 
 - **Always set `-t`, `-c`, and `--mem`.** If you don't set memory you get 2 GB per CPU. Jobs that exceed their memory are killed. Tell your program how many threads to use (`$SLURM_CPUS_PER_TASK`) so it matches `-c`.
 - **Time:** ask for 1.5–2× what you expect. Jobs are killed at the limit. Shorter requests start sooner, though.
-- **Log directories must exist** before you submit (`mkdir -p slurm-log`). Slurm won't create them, and the job fails silently if they don't exist.
+- **Log directories must exist** before you submit (`mkdir -p slurm-log`). Slurm won't create them, and the job fails with no output at all if they don't exist.
+- **Start every script with `set -euo pipefail`.** Without it, "COMPLETED" can lie: only the exit status of the last line counts, so a crashed `bwa` followed by a successful `samtools` shows as success.
+  - `-e`: stop at the first failed command.
+  - `-u`: an unset variable is an error, so a typo like `$OUTDIIR` stops the script instead of silently becoming `""` (and `rm -rf $OUTDIR/` can't become `rm -rf /`).
+  - `-o pipefail`: `zcat bad.gz | sort | gzip > out.gz` fails if *any* step fails, not just `gzip`, so you don't get an empty `out.gz` marked as done.
 - **Modules are cleared** when the job starts, so `module load` inside the script, not just in your login shell.
 - Cancel with `scancel JOBID` (or `scancel -u $USER` for all your jobs). Check with `squeue --me`.
 
@@ -116,19 +120,27 @@ Type `exit` when you're done; the resources are held until you do. Run it inside
 
 **RStudio, Jupyter, VS Code, and a desktop** run in the browser through [Open OnDemand](https://ondemand.farm.hpc.ucdavis.edu). It needs the `OpenOnDemand` access type on your HiPPO account. Pick the account (`jrigrp`), partition, CPUs, memory, and time in the form. These are Slurm jobs too, so close them when you're done.
 
+**Farm's OnDemand can't see `/quobyte`.** To work on lab data in RStudio, Jupyter, or VS Code through the browser, use [Hive's OnDemand](https://ondemand.hive.hpc.ucdavis.edu) instead (see [[Using Hive]]).
+
 ## 6. Storage
 
 | Location | What it's for |
 |---|---|
 | `/home/USERNAME` | Small stuff: scripts, configs. The quota is small (20 GB for new accounts). **Don't** put data or conda environments here. |
 | `/quobyte/jrigrp/` | **Lab storage. All data and projects go here.** Make a directory for yourself (`/quobyte/jrigrp/USERNAME`). Shared lab data is in `/quobyte/jrigrp/DATA/` (`ACTIVE`, `ARCHIVED`, `RESOURCES`). |
-| `/quobyte/jrigrp/BACKED-UP/` | The **only backed-up** lab space (snapshots via the [HPC@UCD backup system](https://docs.hpc.ucdavis.edu/backups/)). Talk to Jeff before putting things here. |
+| `/quobyte/jrigrp/BACKED-UP/` | The **only backed-up** lab space (snapshots via the [HPC@UCD backup system](https://docs.hpc.ucdavis.edu/backups/)). **Keep raw data here.** |
 | `/scratch` or `/tmp` (on compute nodes) | Fast local disk for a running job, **deleted automatically when the job ends**. See [[Farm Tips and Tricks]]. |
 
 The old `/group/jrigrp*` directories and `/group/jriscratch` are gone. Everything is on `/quobyte/jrigrp` now.
 
-- **Nothing outside `BACKED-UP` is backed up.** Keep code in git and raw data in a second place.
-- **Space is shared and limited.** Check it with `df -h /quobyte/jrigrp` and `du -sh DIR`. Compress FASTQs and delete intermediate files. Before starting something that will produce more than ~1 TB, mention it in `#farm_issues`.
+- **Nothing outside `BACKED-UP` is backed up.** Anything deleted there is gone. Keep raw data in `BACKED-UP` and code in git.
+- **Full storage means everything dies.** Jobs fail cryptically or write truncated files, a full home can block logins and OnDemand, and a full `/quobyte` breaks things for the whole lab. Check often with `df -h /quobyte/jrigrp` and `ncdu DIR` (or `du -sh DIR`). Compress FASTQs and delete intermediate files. **Talk to Jeff before adding more than 1 TB of new data.**
+- **Watch hidden home hogs.** `~/.conda` and `~/.cache` quietly fill your 20 GB home. Point caches at `/quobyte` in `~/.bashrc`:
+
+        export CONDA_PKGS_DIRS=/quobyte/jrigrp/USERNAME/.conda/pkgs
+        export APPTAINER_CACHEDIR=/quobyte/jrigrp/USERNAME/.apptainer
+        export HF_HOME=/quobyte/jrigrp/USERNAME/.cache/huggingface
+
 - **Don't have multiple jobs write to the same file** on quobyte (e.g. every array task appending to one log). HPC@UCD kills such jobs and may lock the account. Have each task write its own file and combine them afterward.
 
 ## 7. Moving data
@@ -138,7 +150,11 @@ From your own computer:
     rsync -av --info=progress2 localdir/ farm:/quobyte/jrigrp/USERNAME/project/
     scp file.txt farm:/quobyte/jrigrp/USERNAME/
 
-For big transfers, run `rsync` (or `wget`/`curl`) on Farm inside `tmux` so it survives a disconnect. `rsync` can be rerun to resume. [Globus](https://docs.hpc.ucdavis.edu/data-transfer/) is also available (collection "UC Davis Farm home") and is the best option for very large transfers. `module load rclone` works for Box.
+- **`rsync -a --info=progress2`** is the default choice. It's resumable and only sends changes. For big transfers, run it (or `wget`/`curl`) on Farm inside `tmux` so it survives a dropped connection.
+- **`scp`** for a file or two. The **OnDemand** file browser upload works for files under ~200 MB. Use Hive's OnDemand for this, since Farm's can't reach `/quobyte`.
+- **`rclone`** (`module load rclone`) moves data between the cluster and Box or Google Drive from the command line.
+- **[Globus](https://docs.hpc.ucdavis.edu/data-transfer/)** is available to everyone (collection "UC Davis Farm home"), but it's still in development.
+- **Verify important data after a transfer** with `md5sum` or `sha256sum`, e.g. against the sequencing center's checksums. **Verify copies before deleting the source**, since only `BACKED-UP` is backed up.
 
 ## 8. Getting help
 

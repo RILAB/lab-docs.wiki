@@ -10,14 +10,21 @@ Hive is a newer, bigger HPC@UCD cluster. The lab uses it alongside Farm. It work
 
 ## Account and login
 
-Request a Hive account through [HiPPO](https://hippo.ucdavis.edu) the same way as Farm (Jeff as sponsor). You can use the same SSH public key. Hive **also** accepts your UC Davis campus passphrase.
+Request an account in [HiPPO](https://hippo.ucdavis.edu) (log in with CAS):
+
+1. **Pick the cluster:** choose Hive.
+2. **Pick a sponsor:** lab members search for Jeff (Ross-Ibarra). People with no sponsor can pick "HPC@UCD Sponsored Public Access" (`publicgrp`), which is free for UC Davis staff, faculty, and grad students.
+3. **Pick access:** `sshkey` for the command line (you can reuse your Farm public key; Hive also accepts your campus passphrase), and/or `OpenOnDemand` for the web interface.
+4. **Wait for the email:** your sponsor approves, and the account is ready about an hour after it's created.
+
+**Add the Genome Center group.** Once you're on Hive, log in to HiPPO and request an additional group affiliation, choosing `genome-center-grp`. You need it to use the lab's main Hive allocation (below).
 
     Host hive
         HostName hive.hpc.ucdavis.edu
         User USERNAME
         ServerAliveInterval 60
 
-OnDemand (RStudio, Jupyter, VS Code) is at <https://ondemand.hive.hpc.ucdavis.edu>.
+OnDemand (RStudio, Jupyter, VS Code) is at <https://ondemand.hive.hpc.ucdavis.edu>. **Use this one for lab data.** Hive's OnDemand can see `/quobyte/jrigrp`, and Farm's can't.
 
 ## Accounts and partitions
 
@@ -28,7 +35,7 @@ The account names differ from Farm. **There's no `jrigrp` account on Hive.** The
 | `genome-center-grp` | `high` | 1,303 CPUs, 13,978 GB (shared by all Genome Center groups) | **64 CPUs, 1,024 GB per user** | Main choice for non-preemptible CPU jobs |
 | `genome-center-grp` | `gpu-a100` | 128 CPUs, 2,000 GB, 8 GPUs | — | GPU jobs that must not be killed |
 | `publicgrp` | `high` | 128 CPUs, 2,000 GB, 5 GPUs (shared by all free-tier users) | **8 CPUs, 128 GB, 1 GPU per job** | Small non-preemptible jobs |
-| `publicgrp` | `low` | none | none | Big arrays, restartable jobs, overflow, any GPU type |
+| `publicgrp` | `low` | none | none | Big arrays, restartable jobs, overflow, any idle GPU |
 
 (There's also a `classgrp` account on some accounts; it's for courses, so don't use it for research.)
 
@@ -48,7 +55,7 @@ To see your current limits:
 
     /opt/hpccf/bin/slurm-show-resources.py --full
 
-All the monitoring commands in [[Farm Tips and Tricks]] (`squeue`, `sacct`, `sprio`, the `jobeff` function) work the same on Hive. Just swap in the right account name, e.g. `squeue -A genome-center-grp -p high`.
+All the monitoring commands in [[Farm Tips and Tricks]] (`squeue`, `sacct`, `sprio`, the `myeff` function) work the same on Hive. Just swap in the right account name, e.g. `squeue -A genome-center-grp -p high`.
 
 ## Help
 
